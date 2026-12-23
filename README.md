@@ -69,3 +69,15 @@ Kogu töötlus toimub kasutaja brauseris. Ühtegi faili ega hinda ei saadeta kuh
 - Pealistusmaterjali (Pealistusmaterjal veerg) hinda hetkel ei arvutata — kuvatakse ainult detaili juures infona.
 - Hinnad on brauseripõhised (localStorage), mitte jagatud mitme kasutaja/seadme vahel. Kui on vaja hinnakirja jagada meeskonnaga, tuleks lisada eraldi hinnakirja fail (nt JSON) või lihtne backend.
 - `txt/manifest.json` tuleb iga uue faili lisamisel käsitsi uuendada — automaatset kausta sisu loendamist staatilise saidi peal (nt GitHub Pages) ei ole tehniliselt võimalik teha.
+
+## Saagimise optimeerimine (sektsioon 05)
+
+Lehele on lisatud saagimise optimeerimine OptiCutteri / CutList Optimizeri stiilis:
+
+- Aktiivsete failide saedetailid (koodid `V…`, `H…`, `K…`; CNC `C-…` jäetakse välja) rühmitatakse materjali ja mõõtude järgi.
+- Iga materjali kohta saab muuta saadaolevaid plaate (tühi kogus = piiramatu) ja näha nõutavate detailide tabelit.
+- Seaded: lõike paksus, servade äralõige, pööramine, saekeskuse max paksus, lühikese plaadi reegel.
+- Tulemus: kokkuvõtte arvud, kasutatud plaatide tabel, iga paigutuse joonis ja lõikejärjekord (hiirega esiletõstmine, klõps kinnitab, Esc vabastab).
+- Lõikekaart PDF-ina (jsPDF laaditakse alles nupule vajutades cdnjs-ist).
+- Arvutus toimub brauseris, andmeid kuhugi ei saadeta. Mootor on plugina `bmv-opt-engine.js` ja PDF `bmv-opt-pdf.js` muutmata kujul index.html sees.
+- TXT-failide kodeering tuntakse ära automaatselt (UTF-8 või Windows-1252).

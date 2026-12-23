@@ -495,6 +495,191 @@
     .tablewrap.responsive-cards tfoot tr{ display:block; }
     .tablewrap.responsive-cards tfoot td{ display:flex; justify-content: space-between; }
   }
+
+  /* ---------- 05 Saagimise optimeerimine ---------- */
+  #sawSection{
+    position: relative;
+    left: 50%;
+    width: min(1240px, calc(100vw - 32px));
+    transform: translateX(-50%);
+  }
+  button.primary{
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 18px;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  button.primary:hover{ filter: brightness(0.93); }
+  button.primary:disabled{ opacity: .55; cursor: default; filter: none; }
+  button.primary:focus-visible, button.ghost:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .saw-info{
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    max-width: 90ch;
+  }
+  .saw-info b{ color: var(--ink); font-weight: 600; }
+  .saw-card{
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .saw-card h3{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.005em;
+    margin: 0 0 10px;
+  }
+  .saw-card h3 small{
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-left: 8px;
+    letter-spacing: 0;
+  }
+  .saw-row{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+  }
+  .saw-row label{ display: inline-flex; align-items: center; gap: 6px; }
+  .saw-num{
+    width: 74px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 5px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    text-align: right;
+  }
+  .saw-num:focus{ outline: 2px solid var(--teal); outline-offset: 1px; }
+  .saw-row input[type=checkbox], .saw-plate input[type=checkbox]{ width: 16px; height: 16px; accent-color: var(--good); cursor: pointer; }
+  .saw-hint{ font-size: 12px; color: var(--muted); margin: 2px 0 8px; max-width: 80ch; }
+  .saw-plates{ display: flex; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 8px; }
+  .saw-plate{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: #fff;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .saw-plate.on{ border-color: var(--good); background: #F3F7F0; }
+  .saw-custom{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0; font-size: 13px; }
+  .saw-custom .saw-num{ width: 70px; }
+  .saw-custom button{
+    background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;
+  }
+  .saw-custom button:hover{ color: var(--accent); }
+  .saw-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
+  .saw-status{ font-size: 13px; color: var(--muted); }
+  .saw-stale{
+    background: #FFF7EC;
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .saw-error{
+    background: #FDF1EF;
+    border: 1px solid #B3261E;
+    color: #8C1D18;
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 13.5px;
+  }
+  .saw-total{
+    display: flex; flex-wrap: wrap; gap: 6px 26px;
+    background: var(--ink); color: #fff;
+    padding: 12px 18px; margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+  .saw-total b{ font-family: var(--font-mono); font-weight: 600; color: #F2C9A7; }
+
+  .saw-sum{ border-collapse: collapse; font-size: 13.5px; margin-bottom: 8px; }
+  .saw-sum th{ text-align: left; font-weight: 500; color: var(--muted); padding: 3px 18px 3px 0; white-space: nowrap; vertical-align: top; }
+  .saw-sum td{ font-family: var(--font-mono); padding: 3px 0; }
+  details.saw-det{ margin: 8px 0; font-size: 13px; }
+  details.saw-det summary{ cursor: pointer; color: var(--teal); font-weight: 500; }
+  .saw-tbl{ border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  .saw-tbl th{
+    text-align: left; font-weight: 600; font-size: 11.5px; color: var(--muted);
+    padding: 6px 8px; border-bottom: 1.5px solid var(--line-strong); white-space: nowrap;
+    background: var(--surface);
+  }
+  .saw-cutlist .saw-tbl th{ position: sticky; top: 0; }
+  .saw-tbl td{ padding: 5px 8px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); vertical-align: top; }
+  .saw-tbl td.saw-left{ font-family: var(--font-body); }
+  .saw-chip{ display: inline-block; width: 13px; height: 13px; border: 1px solid #666; vertical-align: middle; margin-right: 4px; }
+
+  .saw-pattern{ border-top: 1px dashed var(--line-strong); padding-top: 12px; margin-top: 14px; }
+  .saw-pattern h4{ font-family: var(--font-body); font-weight: 600; font-size: 14px; margin: 0 0 8px; }
+  .saw-patbody{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(360px, 4fr); gap: 18px; align-items: start; }
+  .saw-svgwrap{ min-width: 0; }
+  .saw-svg{ display: block; width: 100%; height: auto; max-width: 900px; }
+  .saw-cutlist{ max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .saw-cuthead{ font-size: 12px; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .saw-cutrow{ cursor: pointer; }
+  .saw-cutrow.saw-done{ background: #E4F1E3; }
+  .saw-cutrow.active{ background: #FFF1E0; outline: 2px solid #E8590C; outline-offset: -2px; }
+  .saw-cutrow.active .saw-chip{ outline: 2px solid #E8590C; }
+  .saw-cut-line{ fill: none; stroke: #C23A2E; stroke-width: 1.5px; stroke-dasharray: 6 4; opacity: .85; vector-effect: non-scaling-stroke; }
+  .saw-cut-hit{ fill: none; stroke: transparent; stroke-width: 14px; vector-effect: non-scaling-stroke; cursor: pointer; }
+  .saw-cut-region{ fill: #FFB300; opacity: 0; pointer-events: none; }
+  .saw-cut-num{ fill: #B3261E; font-weight: 700; pointer-events: none; }
+  .saw-dim .saw-cut .saw-cut-line{ opacity: .25; }
+  .saw-dim .saw-cut.active .saw-cut-line{ stroke: #E8590C; stroke-width: 4px; stroke-dasharray: none; opacity: 1; }
+  .saw-dim .saw-cut.active .saw-cut-region{ opacity: .28; }
+  .saw-dim .saw-cut.active .saw-cut-num{ fill: #E8590C; }
+  .saw-dim .saw-piece{ opacity: .55; }
+  .saw-dim .saw-piece.saw-hi{ opacity: 1; filter: drop-shadow(0 0 3px #E8590C); }
+  .saw-piece{ cursor: default; }
+
+  @media (max-width: 900px){
+    .saw-patbody{ display: block; }
+    .saw-cutlist{ margin-top: 12px; max-height: 420px; }
+    .saw-scroll{ overflow-x: auto; }
+  }
+
+  /* --- sisendtabelid ja kokkuvõtte arvud (optiCutter / CutList Optimizer stiil) --- */
+  .saw-two{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .saw-two h4, .saw-card h4{ font-family: var(--font-body); font-weight: 600; font-size: 13px; margin: 0 0 6px; }
+  .saw-tbl td input.saw-num{ width: 82px; padding: 3px 6px; }
+  .saw-tbl td.saw-c, .saw-tbl th.saw-c{ text-align: center; }
+  .saw-tbl td.saw-r, .saw-tbl th.saw-r{ text-align: right; }
+  .saw-tbl .saw-x{ background: none; border: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 4px; }
+  .saw-tbl .saw-x:hover{ color: var(--accent); }
+  .saw-addrow{ margin-top: 8px; }
+  .saw-tiles{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); margin-bottom: 12px; }
+  .saw-tile{ background: var(--surface); padding: 10px 14px; }
+  .saw-tile .k{ font-size: 11.5px; color: var(--muted); }
+  .saw-tile .v{ font-family: var(--font-mono); font-size: 18px; font-weight: 600; margin-top: 2px; }
+  .saw-tile .s{ font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+  .saw-stocktbl tbody tr{ cursor: pointer; }
+  .saw-stocktbl tbody tr:hover, .saw-stocktbl tbody tr.hl{ background: #FBF3EA; }
+  .saw-pattern.hl{ outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 900px){ .saw-two{ display: block; } .saw-two > div{ margin-bottom: 12px; } }
 </style>
 </head>
 <body>
@@ -580,6 +765,39 @@
     </div>
   </section>
 
+  <section id="sawSection" style="display:none;">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Saagimise optimeerimine</h2></div>
+    <p class="sec-note">Aktiivsete failide saedetailid (koodid V…, H…, K… algusega) paigutatakse plaatidele, nagu optiCutteris ja CutList Optimizeris: kõigepealt plaatide ja detailide tabelid, siis kokkuvõte, kasutatud plaatide tabel ja iga paigutus joonisena lõikejärjekorraga. CNC detaile (C-…) siia ei võeta. Arvutus toimub sinu brauseris.</p>
+    <div class="saw-info" id="sawInfo"></div>
+
+    <div id="sawInputs"></div>
+
+    <div class="saw-card saw-params">
+      <h3>Seaded</h3>
+      <div class="saw-row">
+        <label>Lõike paksus (kerf) <input type="number" step="any" min="0" class="saw-num" id="sawKerf"> mm</label>
+        <label>Servade äralõige <input type="number" step="any" min="0" class="saw-num" id="sawTrim"> mm</label>
+        <label>Saekeskuse max paksus <input type="number" step="any" min="0" class="saw-num" id="sawMaxThick"> mm</label>
+        <label><input type="checkbox" id="sawRotate"> detaile tohib pöörata 90°</label>
+        <label><input type="checkbox" id="sawLabels"> sildid joonisel</label>
+      </div>
+      <div class="saw-row">
+        <label><input type="checkbox" id="sawShortOn"> Lühikese plaadi reegel (vineer): plaadile kuni <input type="number" step="any" min="0" class="saw-num" id="sawShortStock"> mm lähevad ainult detailid kuni <input type="number" step="any" min="0" class="saw-num" id="sawShortPart"> mm</label>
+      </div>
+      <div class="saw-actions">
+        <button class="primary" id="sawRunBtn" type="button">Arvuta lõikeplaan</button>
+        <span class="saw-status" id="sawStatus" role="status"></span>
+      </div>
+    </div>
+
+    <div id="sawStale" class="saw-stale" style="display:none;">Failid, kogused või plaadid on muutunud. Vajuta „Arvuta lõikeplaan“, et tulemus uueneks.</div>
+    <div class="btn-row" id="sawPdfRow" style="display:none; margin: 0 0 14px;">
+      <button class="ghost" id="sawPdfBtn" type="button">Lae lõikekaart (PDF)</button>
+      <span class="saw-status" id="sawPdfStatus" role="status"></span>
+    </div>
+    <div id="sawResult"></div>
+  </section>
+
   <div class="empty-state" id="emptyState">Laadi üles vähemalt üks .txt fail, et alustada.</div>
 
   <footer>
@@ -590,6 +808,682 @@
   </footer>
 </div>
 
+<script id="saw-engine">
+/* BMV optimeerimise mootor (brauser + worker). Genereeritud failidest pack.js, cuts.js, cost.js – ÄRA MUUDA KÄSITSI. */
+(function (root) {
+    'use strict';
+    var __mods = {};
+    function __req(name) { return __mods[name.replace(/^\.\//, '').replace(/\.js$/, '')].exports; }
+    function __def(name, fn) { var m = { exports: {} }; fn(m, m.exports, __req); __mods[name] = m; }
+    __def('cuts', function (module, exports, require) {
+
+/* Guillotine-lõigete rekonstrueerimine paigutusest. Tükid on kerf-ga laiendatud (w+k, h+k) ja plaat (SW=L-2t+k).
+   Tagastab lõigete järjekorra: [{dir:'V'|'H', pos, len, depth, region}] */
+function cutsFor(pattern, parts, opt) {
+    const k = opt.kerf, t = opt.trim, st = pattern.stock;
+    const SW = st.l - 2 * t + k, SH = st.w - 2 * t + k;
+    const rects = pattern.placed.map(p => ({ x: p.x, y: p.y, w: p.w + k, h: p.h + k, i: p.i }));
+    const memo = new Map();
+    let budget = opt.cutBudget || 4000;
+    // vähima lõigete arvuga lõikepuu (DP üle regioonide); võrdsel arvul eelistab väiksemat kogupikkust
+    function solve(rg, rs) {
+        if (!rs.length) return { n: 0, len: 0, tree: null };
+        if (rs.length === 1 && rs[0].x === rg.x && rs[0].y === rg.y && rs[0].w === rg.w && rs[0].h === rg.h) return { n: 0, len: 0, tree: null };
+        const key = rg.x + ',' + rg.y + ',' + rg.w + ',' + rg.h;
+        if (memo.has(key)) return memo.get(key);
+        let best = null;
+        const greedy = --budget < 0;
+        const tryLine = (dir, pos, A, B) => {
+            if (!A.length && !B.length) return;
+            const rgA = dir === 'V' ? { x: rg.x, y: rg.y, w: pos - rg.x, h: rg.h } : { x: rg.x, y: rg.y, w: rg.w, h: pos - rg.y };
+            const rgB = dir === 'V' ? { x: pos, y: rg.y, w: rg.x + rg.w - pos, h: rg.h } : { x: rg.x, y: pos, w: rg.w, h: rg.y + rg.h - pos };
+            if (greedy) { const sc = Math.min(A.length, B.length) || 1e9; if (best && best.sc <= sc) return; const a0 = solve(rgA, A), b0 = solve(rgB, B); const len0 = (dir === 'V' ? rg.h : rg.w) - k; best = { n: 1 + a0.n + b0.n, len: len0 + a0.len + b0.len, sc, tree: { dir, pos, len: len0, a: a0.tree, b: b0.tree, rgA, rgB } }; return; }
+            const a = solve(rgA, A), b = solve(rgB, B);
+            const len = (dir === 'V' ? rg.h : rg.w) - k;
+            const n = 1 + a.n + b.n, L = len + a.len + b.len;
+            if (!best || n < best.n || (n === best.n && L < best.len)) best = { n, len: L, tree: { dir, pos, len, a: a.tree, b: b.tree, rgA, rgB } };
+        };
+        const xs = new Set(), ys = new Set();
+        rs.forEach(r => { xs.add(r.x + r.w); xs.add(r.x); ys.add(r.y + r.h); ys.add(r.y); });
+        for (const x of xs) {
+            if (x <= rg.x || x >= rg.x + rg.w) continue;
+            if (rs.some(r => r.x < x && r.x + r.w > x)) continue;
+            tryLine('V', x, rs.filter(r => r.x + r.w <= x), rs.filter(r => r.x >= x));
+        }
+        for (const y of ys) {
+            if (y <= rg.y || y >= rg.y + rg.h) continue;
+            if (rs.some(r => r.y < y && r.y + r.h > y)) continue;
+            tryLine('H', y, rs.filter(r => r.y + r.h <= y), rs.filter(r => r.y >= y));
+        }
+        if (!best) throw new Error('Mitte-guillotine paigutus');
+        memo.set(key, best);
+        return best;
+    }
+    const res = solve({ x: 0, y: 0, w: SW, h: SH }, rects);
+    // lõigete järjekord (laiuti): puu läbimine
+    const out = [];
+    (function walk(n, depth, rg) { if (!n) return; out.push({ dir: n.dir, pos: n.pos, len: n.len, depth, x0: rg.x, y0: rg.y, x1: rg.x + rg.w, y1: rg.y + rg.h }); walk(n.a, depth + 1, n.rgA); walk(n.b, depth + 1, n.rgB); })(res.tree, 0, { x: 0, y: 0, w: SW, h: SH });
+    return out;
+}
+function validate(pattern, parts, opt) {
+    const k = opt.kerf, t = opt.trim, st = pattern.stock;
+    const SW = st.l - 2 * t + k, SH = st.w - 2 * t + k;
+    const R = pattern.placed.map(p => ({ x: p.x, y: p.y, w: p.w + k, h: p.h + k }));
+    for (const r of R) if (r.x < 0 || r.y < 0 || r.x + r.w > SW || r.y + r.h > SH) return 'väljaspool plaati';
+    for (let a = 0; a < R.length; a++) for (let b = a + 1; b < R.length; b++) {
+        const A = R[a], B = R[b];
+        if (A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h) return 'kattuvad';
+    }
+    for (const p of pattern.placed) {
+        const pt = parts[p.i]; const ok = (p.w === pt.l && p.h === pt.w) || (p.w === pt.w && p.h === pt.l);
+        if (!ok) return 'vale mõõt';
+    }
+    return null;
+}
+module.exports = { cutsFor, validate };
+
+    });
+    __def('cost', function (module, exports, require) {
+
+/* Hinnaarvutus sinu Exceli saekeskuse ploki (lehe "hinnad 02.2026 (arvutus)" V89:AB119) järgi.
+   prof: {progMin (min/det), progRate (€/h), rate (€/h), speed (m/min), setupSec, inMin, outMin, profit, overhead, includeProgram}
+   inp:  {details, sheets, cutLenM, cuts, material (€)} */
+function cost(prof, inp) {
+    const prog = prof.progRate * prof.progMin / 60 * inp.details;      // Y97
+    const setup = inp.cuts * prof.setupSec / 60;                       // Y101 (min)
+    const blade = inp.cutLenM / prof.speed;                            // Y102 (min)
+    const cutTime = setup + blade;                                     // Y103
+    const load = (prof.inMin + prof.outMin) * inp.sheets;              // Y106
+    const machine = (load + cutTime) / 60 * prof.rate;                 // Y107
+    const base = inp.material + machine + (prof.includeProgram ? prog : 0); // Y109 (Excelis +Y97-Y97 → programm ei lähe summasse)
+    const profit = base * prof.profit;                                 // Y115
+    const over = (profit + base) * prof.overhead;                      // Y117
+    return { prog, setupMin: setup, bladeMin: blade, cutMin: cutTime, loadMin: load, machine, material: inp.material, base, profit, over, total: base + profit + over, perMeter: inp.cutLenM ? machine / inp.cutLenM : 0 };
+}
+const PROFILES = {
+    saekeskus: { name: 'Saekeskus', progMin: 0.75, progRate: 60, rate: 60, speed: 50, setupSec: 5, inMin: 1, outMin: 4, profit: 0, overhead: 0, includeProgram: false, maxThickness: 80 },
+    universaal: { name: 'Universaallaud', progMin: 0, progRate: 0, rate: 25, speed: 25, setupSec: 5, inMin: 0.25, outMin: 0, profit: 0, overhead: 0, includeProgram: false, maxThickness: 0 }
+};
+module.exports = { cost, PROFILES };
+
+    });
+    __def('pack', function (module, exports, require) {
+
+/* Guillotine-lõikeplaani algoritm (prototüüp).
+   Sisend: parts [{l,w,qty,id}], stocks [{l,w,price,name,max}], opt {kerf, trim, rotate, iters, seed}
+   Väljund: {patterns:[{stock, rep, placed:[{id,x,y,w,h,rot}] }], sheets, cost, area, yield} */
+
+function rng(seed) { let s = seed >>> 0 || 1; return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+
+/* Ühe plaadi täitmine: free-rect guillotine. Kerf lisatakse tükile ja plaadile, nii et lõige on tükkide vahel. */
+function packSheet(stock, remaining, parts, opt, rnd, mode) {
+    const k = opt.kerf, t = opt.trim;
+    const SW = stock.l - 2 * t + k, SH = stock.w - 2 * t + k;
+    let free = [{ x: 0, y: 0, w: SW, h: SH }];
+    const placed = [];
+    const left = remaining.slice();
+    // tükkide järjekord: suurem pindala ees (müraga)
+    const order = parts.map((p, i) => i).sort((a, b) => {
+        const pa = parts[a], pb = parts[b];
+        const ka = Math.max(pa.l, pa.w) * (1 + mode.noise * rnd()), kb = Math.max(pb.l, pb.w) * (1 + mode.noise * rnd());
+        return kb - ka;
+    });
+    let progress = true;
+    while (progress) {
+        progress = false;
+        for (const i of order) {
+            while (left[i] > 0) {
+                const p = parts[i];
+                if (stock.maxPart && Math.max(p.l, p.w) > stock.maxPart) break;
+                let best = null;
+                for (let fi = 0; fi < free.length; fi++) {
+                    const f = free[fi];
+                    for (let rot = 0; rot < (opt.rotate ? 2 : 1); rot++) {
+                        const pw = (rot ? p.w : p.l) + k, ph = (rot ? p.l : p.w) + k;
+                        if (pw > f.w || ph > f.h) continue;
+                        // skoor: väiksem järelejääv lühem külg (best short side fit)
+                        const score = mode.fit === 'corner'
+                            ? (f.x + f.y) + 0.0001 * Math.min(f.w - pw, f.h - ph)          // tihe pakkimine nurka: jääk jääb ühte suurde tükki
+                            : Math.min(f.w - pw, f.h - ph) + 0.0001 * Math.max(f.w - pw, f.h - ph);
+                        if (!best || score < best.score) best = { fi, rot, pw, ph, score };
+                    }
+                }
+                if (!best) break;
+                const f = free[best.fi];
+                free.splice(best.fi, 1);
+                placed.push({ i, x: f.x, y: f.y, w: best.pw - k, h: best.ph - k, rot: best.rot });
+                left[i]--;
+                // jaotus: kumb lõige enne (guillotine)
+                const rw = f.w - best.pw, rh = f.h - best.ph;
+                let splitV; // true: vertikaalne lõige tükist paremale esimesena
+                if (mode.split === 'maxarea') splitV = Math.max(rw * f.h, best.pw * rh) >= Math.max(f.w * rh, rw * best.ph);   // jaotus, mis jätab suurima üksiku vaba ristküliku
+                else if (mode.split === 'short') splitV = rw < rh ? false : true; else if (mode.split === 'long') splitV = rw >= rh ? false : true; else splitV = rnd() < 0.5;
+                if (splitV) {
+                    if (rw > 0) free.push({ x: f.x + best.pw, y: f.y, w: rw, h: f.h });
+                    if (rh > 0) free.push({ x: f.x, y: f.y + best.ph, w: best.pw, h: rh });
+                } else {
+                    if (rh > 0) free.push({ x: f.x, y: f.y + best.ph, w: f.w, h: rh });
+                    if (rw > 0) free.push({ x: f.x + best.pw, y: f.y, w: rw, h: best.ph });
+                }
+                progress = true;
+            }
+        }
+    }
+    let used = 0; for (const pl of placed) used += pl.w * pl.h;
+    return { placed, left, used, util: used / (stock.l * stock.w) };
+}
+
+function plan(parts, stocks, opt) {
+    const rnd = rng(opt.seed || 1);
+    let best = null;
+    const iters = opt.iters || 200, t0 = Date.now(), tmax = opt.timeMs || 0;
+    for (let it = 0; it < iters; it++) {
+        if (tmax && it > 5 && Date.now() - t0 > tmax) break;
+        const mode = { noise: it === 0 ? 0 : 0.5 * rnd(), split: ['short', 'long', 'rand', 'maxarea', 'maxarea'][it % 5], fit: (it % 2 === 1 || it % 5 >= 3) ? 'corner' : 'bssf' };
+        const remaining = parts.map(p => p.qty);
+        const patterns = [];
+        const usedBy = new Map();
+        let cost = 0, area = 0, sheets = 0, guard = 0;
+        while (remaining.some(x => x > 0) && guard++ < 500) {
+            // vali parim muster üle plaadityüpide: kõrgeim kasutus, lõppmängus odavaim
+            let cand = null;
+            const totalLeftArea = remaining.reduce((a, q, i) => a + q * parts[i].l * parts[i].w, 0);
+            for (const st of stocks) {
+                if (st.max && (usedBy.get(st) || 0) >= st.max) continue;
+                const r = packSheet(st, remaining, parts, opt, rnd, mode);
+                if (!r.placed.length) continue;
+                // kui kõik järelejäänu mahub sellele plaadile → lõppmäng: odavaim
+                const fitsAll = r.left.every(x => x === 0);
+                const score = fitsAll ? 1e9 - st.price : r.util + 0.02 * rnd();
+                if (!cand || score > cand.score) cand = { st, r, score };
+            }
+            if (!cand) return { error: 'Tükk ei mahu ühelegi plaadile' };
+            // kordus: mitu korda sama muster
+            const cnt = parts.map(() => 0); cand.r.placed.forEach(p => cnt[p.i]++);
+            let rep = Infinity; cnt.forEach((c, i) => { if (c > 0) rep = Math.min(rep, Math.floor(remaining[i] / c)); });
+            if (!isFinite(rep) || rep < 1) rep = 1;
+            if (opt.maxRep) rep = Math.min(rep, opt.maxRep);
+            if (cand.st.max) rep = Math.min(rep, cand.st.max - (usedBy.get(cand.st) || 0));
+            usedBy.set(cand.st, (usedBy.get(cand.st) || 0) + rep);
+            cnt.forEach((c, i) => { remaining[i] -= c * rep; });
+            patterns.push({ stock: cand.st, rep, placed: cand.r.placed, util: cand.r.util });
+            sheets += rep; cost += rep * cand.st.price; area += rep * cand.st.l * cand.st.w;
+        }
+        if (remaining.some(x => x > 0)) continue;
+        const res = { patterns, sheets, cost, area, nPatterns: patterns.length };
+        const primary = opt.goal === 'area' ? (!best || res.area <= best.area) : (!best || res.cost <= best.cost + 1e-9);
+        if (!primary) continue;
+        totals(res, parts, opt); if (best && best.cuts === undefined) totals(best, parts, opt);
+        if (!best || better(res, best, opt)) best = res;
+    }
+    if (best) { const pa = parts.reduce((a, p) => a + p.l * p.w * p.qty, 0); best.yield = pa / best.area; }
+    return best || { error: 'Lahendust ei leitud' };
+}
+
+const { cutsFor } = require('./cuts.js');
+/* Lõigete arv ja pikkus kokku. Muster lõigatakse virnas: käike = ceil(rep / maxStack) (maxStack = floor(max paksus / plaadi paksus), min 1).
+   Servade äralõige: 4 lõiget plaadi (virna) kohta, nagu OptiCutter. */
+const _cutCache = new Map();
+function patSig(p) { return p.stock.l + 'x' + p.stock.w + ':' + p.placed.map(q => q.i + '@' + q.x + ',' + q.y + (q.rot ? 'r' : '')).join(';'); }
+function patCuts(p, parts, opt) {
+    const key = patSig(p) + '|' + opt.kerf + '|' + opt.trim;
+    let c = _cutCache.get(key);
+    if (!c) { c = cutsFor(p, parts, opt); if (_cutCache.size > 5000) _cutCache.clear(); _cutCache.set(key, c); }
+    return c;
+}
+/* Suurim tühi ristkülik (mm²) plaadil: tükid (koos lõikelaiusega) + servaäralõige on hõivatud. Koordinaatide tihendus, väikesele tükkide arvule piisavalt kiire. */
+function maxEmpty(p, opt) { return maxEmptyRect(p, opt).a; }
+function maxEmptyRect(p, opt) {
+    const k = opt.kerf, t = opt.trim, SW = p.stock.l - 2 * t + k, SH = p.stock.w - 2 * t + k;
+    const xs = [0, SW], ys = [0, SH];
+    for (const q of p.placed) { xs.push(q.x, Math.min(SW, q.x + q.w + k)); ys.push(q.y, Math.min(SH, q.y + q.h + k)); }
+    const ux = [...new Set(xs)].sort((a, b) => a - b), uy = [...new Set(ys)].sort((a, b) => a - b);
+    const nx = ux.length - 1, ny = uy.length - 1;
+    const occ = [];
+    for (let i = 0; i < nx; i++) { occ.push(new Array(ny).fill(false)); }
+    for (const q of p.placed) {
+        const x1 = Math.min(SW, q.x + q.w + k), y1 = Math.min(SH, q.y + q.h + k);
+        for (let i = 0; i < nx; i++) { if (ux[i] >= q.x && ux[i + 1] <= x1) { for (let j = 0; j < ny; j++) { if (uy[j] >= q.y && uy[j + 1] <= y1) occ[i][j] = true; } } }
+    }
+    let best = { a: 0, w: 0, h: 0 };
+    for (let i = 0; i < nx; i++) {
+        const ok = new Array(ny).fill(true);
+        for (let j2 = i; j2 < nx; j2++) {
+            for (let j = 0; j < ny; j++) { if (occ[j2][j]) ok[j] = false; }
+            let run = 0;
+            for (let j = 0; j < ny; j++) {
+                if (ok[j]) { run += uy[j + 1] - uy[j]; const a = (ux[j2 + 1] - ux[i]) * run; if (a > best.a) best = { a: a, w: ux[j2 + 1] - ux[i] - 0, h: run }; } else run = 0;
+            }
+        }
+    }
+    return best;
+}
+
+/* Jäägi hinnang: suurim üksik tühi ristkülik kõigi mustrite peal (plaadi pindala suhtes); 0, kui plaadid on täis. */
+function remnant(res, opt) {
+    if (res.rem !== undefined) return res.rem;
+    let m = 0;
+    for (const p of res.patterns) { m = Math.max(m, maxEmpty(p, opt) / (p.stock.l * p.stock.w)); }
+    return (res.rem = m);
+}
+function stackOf(p, opt) { return Math.max(1, opt.maxStack || 1); }
+/* Puhas statistika: {cuts, cutLen, runs} antud virna suurusega; ei muuda tulemust. Kasutab p.cuts, kui worker on need juba arvutanud. */
+function stats(res, parts, opt) {
+    let n = 0, len = 0, passes = 0;
+    for (const p of res.patterns) {
+        const c = p.cuts || patCuts(p, parts, opt), l = c.reduce((a, x) => a + x.len, 0);
+        const trim = opt.trim > 0 ? { n: 4, len: 2 * p.stock.l + 2 * p.stock.w } : { n: 0, len: 0 };
+        const runs = Math.ceil(p.rep / stackOf(p, opt));
+        n += (c.length + trim.n) * runs; len += (l + trim.len) * runs; passes += runs;
+    }
+    return { cuts: n, cutLen: len, runs: passes };
+}
+function totals(res, parts, opt) {
+    const s = stats(res, parts, opt);
+    res.cuts = s.cuts; res.cutLen = s.cutLen; res.runs = s.runs;
+    res.patterns.forEach(p => { p.runs = Math.ceil(p.rep / stackOf(p, opt)); });
+    return res;
+}
+
+function better(a, b, opt) {
+    if (opt.goal === 'area') { if (a.area !== b.area) return a.area < b.area; }
+    else if (Math.abs(a.cost - b.cost) > 1e-9) return a.cost < b.cost;
+    if (a.cuts === undefined) return false;
+    const ra = remnant(a, opt), rb = remnant(b, opt);
+    if (Math.abs(ra - rb) > 0.01) return ra > rb;      // eelista ühte suurt kandilist jääki
+    if (a.cuts !== b.cuts) return a.cuts < b.cuts;
+    return a.nPatterns < b.nPatterns;
+}
+
+module.exports = { plan, packSheet, totals, stats, patCuts, maxEmpty, maxEmptyRect, remnant };
+
+    });
+    var P = __mods.pack.exports, C = __mods.cuts.exports, K = __mods.cost.exports;
+    root.BMVOpt = { plan: P.plan, stats: P.stats, totals: P.totals, patCuts: P.patCuts, remnant: P.remnant, maxEmpty: P.maxEmpty, maxEmptyRect: P.maxEmptyRect, validate: C.validate, cutsFor: C.cutsFor, cost: K.cost, PROFILES: K.PROFILES };
+    if (typeof module !== 'undefined' && module.exports) { module.exports = root.BMVOpt; }
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script id="saw-pdf">
+/**
+ * BMV lõikekaart (PDF): kokkuvõte + iga lõikemuster eraldi lehel (joonis lõikenumbritega ja lõikejärjekorra nimekiri).
+ * Kasutab jsPDF 2.5 + autotable (laaditakse lehel lazy). Hindu lisatakse ainult siis, kui o.withPrices.
+ *
+ * build(S, o, env) -> { blob, pages }
+ *   S   = { jobs, results, groups, P }           (bmv-opt.js state.last)
+ *   o   = { company, now, withPrices, profileCost(key, g, job, res), profiles, footerLeft }
+ *   env = { jspdf }                              (window.jspdf)
+ */
+(function (root) {
+    'use strict';
+
+    var T = function (s) { return s; };   /* build()/buildCompare() panevad env.t (valitud dokumendi keele tõlkija) */
+
+    var PT = 25.4 / 72;           // 1 pt millimeetrites
+    var M = 10;                   // lehe veerised (mm)
+    var HEAD_H = 20;              // pealkirja ala kõrgus
+    var FOOT_H = 12;              // jaluse ala kõrgus
+    var LINE_H = 3.5;             // lõikejärjekorra rea kõrgus
+    var COLS = 4;
+
+    function hsl(h, s, l) {
+        s /= 100; l /= 100;
+        var a = s * Math.min(l, 1 - l);
+        function f(n) { var k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }
+        return [f(0), f(8), f(4)];
+    }
+    function fmt(n, d) { var p = Math.pow(10, d === undefined ? 1 : d); return String(Math.round(n * p) / p).replace('.', ','); }
+    function eur(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('.', ',') + ' EUR'; }
+    function disp(s) { return String(s === null || s === undefined ? '' : s).replace(/_/g, ' '); }
+    function prod(s) { return root.BMV_PRODNAME ? root.BMV_PRODNAME(s) : disp(s); }
+    function matTitle(g) { return disp(g.name) + (g.thickness && String(g.name).indexOf(String(g.thickness)) < 0 ? ' (' + g.thickness + ' mm)' : ''); }
+    function patLetter(i) { return String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ''); }
+
+    /** Sama järjestus kui lehel: esimese astme lõiked enne, siis alamlõiked. */
+    function orderedCuts(p) {
+        return (p.cuts || []).map(function (c, i) { var o = {}; Object.keys(c).forEach(function (k) { o[k] = c[k]; }); o._i = i; return o; })
+            .sort(function (a, b) { return a.depth - b.depth || a._i - b._i; });
+    }
+
+    function build(S, o, env) {
+        T = (env && env.t) || function (s) { return s; };
+        var jsPDF = env.jspdf.jsPDF;
+        var doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        var PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight();
+        var company = disp(o.company || '');
+        var P = S.P;
+        doc.setProperties({ title: T('Lõikekaart'), subject: T('Lõikeplaan'), creator: T('BOM materjalid') });
+
+        /* ---------------- kokkuvõtte leht ---------------- */
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(0);
+        doc.text(T('Lõikekaart') + (o.variant ? (' ' + T('– variant') + ' ') + o.variant : ''), M, M + 7);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+        var meta = [company, o.now ? o.now.toLocaleDateString('et-EE') + ' ' + o.now.toLocaleTimeString('et-EE') : ''].filter(Boolean).join(' · ');
+        doc.text(meta, M, M + 13);
+        doc.text((T('Saagimise paksus (kerf)') + ' ') + fmt(P.kerf) + (' ' + T('mm, servade äralõige') + ' ') + fmt(P.trim) + (' ' + T('mm igalt küljelt, pööramine') + ' ') + (P.rotate ? 'lubatud' : 'keelatud') + (T(', eesmärk:') + ' ') + (P.goal === 'area' ? T('vähim plaadipind') : T('vähim materjalikulu')) + '.', M, M + 18);
+
+        var head1 = [T('Materjal'), T('Plaadid'), T('Kasutegur'), T('Prügi kokku'), T('Mustreid'), T('Detaile')];
+        var body1 = [];
+        var okGroups = [];
+        S.groups.forEach(function (g) {
+            var job = S.jobs.filter(function (j) { return j.key === g.name; })[0];
+            var res = S.results[g.name];
+            if (!job) { return; }
+            if (!res || res.error) { body1.push([disp(g.name), (T('VIGA:') + ' ') + (res && res.error ? T(res.error) : T('lahendust ei leitud')), '', '', '', String(g.details)]); return; }
+            okGroups.push({ g: g, job: job, res: res });
+            var byStock = {};
+            res.patterns.forEach(function (p) { var k = p.stock.l + '×' + p.stock.w; byStock[k] = (byStock[k] || 0) + p.rep; });
+            var sa = 0, pa = 0, gray = 0, unk = 0, hy = 0;
+            res.patterns.forEach(function (p) { sa += p.stock.l * p.stock.w * p.rep; });
+            g.plist.forEach(function (p) { pa += p.l * p.w * p.qty; if (p.hybrid) { hy += p.qty; if (p.net > 0) { gray += Math.max(0, p.l * p.w - p.net) * p.qty; } else { unk += p.qty; } } });
+            var wTxt = '';
+            if (sa > 0) {
+                var swA = 0, kf = P.kerf || 0, tr = P.trim || 0;
+                res.patterns.forEach(function (p) { var ln = 0; (p.cuts || []).forEach(function (x) { ln += x.len; }); var L = p.stock.l, W = p.stock.w; swA += (ln * kf + (tr > 0 ? L * W - (L - 2 * tr) * (W - 2 * tr) : 0)) * p.rep; });
+                var wh = (1 - pa / sa) * 100, swP = Math.min(swA / sa * 100, wh);
+                wTxt = fmt((1 - (pa - gray) / sa) * 100, 1) + ' %';
+                wTxt += '\n(' + (hy > 0 ? (T('hall') + ' ') + fmt(gray / sa * 100, 1) + (unk > 0 ? '+? ' : ' ') + '+ ' : '') + (T('saetee') + ' ') + fmt(swP, 1) + (' ' + T('+ valge') + ' ') + fmt(wh - swP, 1) + ')';
+            }
+            body1.push([matTitle(g),
+                Object.keys(byStock).map(function (k) { return byStock[k] + ' × ' + k; }).join(' + ') + ' = ' + res.sheets + (' ' + T('plaati')),
+                fmt(res.yield * 100, 2) + ' %', wTxt, String(res.nPatterns), String(g.details)]);
+        });
+        doc.autoTable({
+            head: [head1], body: body1, startY: M + 23,
+            styles: { fontSize: 9, cellPadding: 2 }, headStyles: { fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+            alternateRowStyles: { fillColor: [248, 249, 250] }, margin: { left: M, right: M, bottom: FOOT_H }
+        });
+        var y = (doc.lastAutoTable && doc.lastAutoTable.finalY ? doc.lastAutoTable.finalY : M + 40) + 8;
+
+        // Detailid materjali ja mõõdu kaupa (kes millise toote jaoks)
+        var body2 = [];
+        okGroups.forEach(function (it) {
+            it.g.plist.forEach(function (p) {
+                var items = {}; p.items.forEach(function (x) { items[x.product] = (items[x.product] || 0) + x.qty; });
+                body2.push([disp(it.g.name), fmt(p.l, 1) + ' × ' + fmt(p.w, 1), String(p.qty), Object.keys(items).map(function (k) { return prod(k) + ' ×' + items[k]; }).join(', ')]);
+            });
+        });
+        if (body2.length) {
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+            if (y > PH - FOOT_H - 30) { doc.addPage(); y = M + 6; }
+            doc.text(T('Detailid'), M, y);
+            doc.autoTable({
+                head: [[T('Materjal'), T('Mõõt (mm)'), 'Kogus', T('Tooted')]], body: body2, startY: y + 3,
+                styles: { fontSize: 8, cellPadding: 1.6 }, headStyles: { fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [248, 249, 250] }, margin: { left: M, right: M, bottom: FOOT_H }
+            });
+            y = (doc.lastAutoTable && doc.lastAutoTable.finalY ? doc.lastAutoTable.finalY : y + 20) + 8;
+        }
+
+        // Hinnad (ainult kui nõutud)
+        if (o.withPrices && okGroups.length && typeof o.profileCost === 'function') {
+            var tot = {}, order = ['saekeskus', 'universaal'];
+            order.forEach(function (k) { tot[k] = { mat: 0, mach: 0, name: '' }; });
+            okGroups.forEach(function (it) {
+                order.forEach(function (k) {
+                    var r = o.profileCost(k, it.g, it.job, it.res);
+                    tot[k].mat += r.c.material; tot[k].mach += r.c.total - r.c.material; tot[k].name = r.name;
+                });
+            });
+            if (y > PH - FOOT_H - 30) { doc.addPage(); y = M + 6; }
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+            doc.text(T('Hind'), M, y);
+            doc.autoTable({
+                head: [[T('Seade'), T('Materjal'), T('Masinatöö'), T('Kokku')]],
+                body: order.map(function (k) { return [tot[k].name, eur(tot[k].mat), eur(tot[k].mach), eur(tot[k].mat + tot[k].mach)]; }),
+                startY: y + 3, styles: { fontSize: 9, cellPadding: 2 }, headStyles: { fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+                margin: { left: M, right: M, bottom: FOOT_H }
+            });
+        }
+
+        if (o.withPrices && o.productPrices && o.productPrices.rows && o.productPrices.rows.length) {
+            var yy = (doc.lastAutoTable && doc.lastAutoTable.finalY ? doc.lastAutoTable.finalY : y + 20) + 8;
+            if (yy > PH - FOOT_H - 40) { doc.addPage(); yy = M + 6; }
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+            doc.text(T('Hind toote kaupa (') + (o.productPrices.methodKey ? T(o.productPrices.methodKey) : o.productPrices.method) + ')', M, yy);
+            doc.autoTable({
+                head: [[T('Toode'), o.productPrices.names[0], o.productPrices.names[1]]],
+                body: o.productPrices.rows.map(function (r) { return [prod(r.product), eur(r.saekeskus), eur(r.universaal)]; }),
+                startY: yy + 3, styles: { fontSize: 9, cellPadding: 2 }, headStyles: { fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+                alternateRowStyles: { fillColor: [248, 249, 250] }, margin: { left: M, right: M, bottom: FOOT_H }
+            });
+        }
+
+        /* ---------------- muster-lehed ---------------- */
+        okGroups.forEach(function (it) {
+            var g = it.g, job = it.job, res = it.res;
+            var maxStack = job.opt.maxStack || 1;
+            res.patterns.forEach(function (p, pi) { patternPage(doc, p, pi, g, job, res, maxStack, company, P, PW, PH); });
+        });
+
+        /* ---------------- jalus kõikidele lehtedele ---------------- */
+        var pages = doc.internal.getNumberOfPages();
+        var left = o.footerLeft || [company, o.now ? o.now.toLocaleDateString('et-EE') : ''].filter(Boolean).join(' · ');
+        for (var pg = 1; pg <= pages; pg++) {
+            doc.setPage(pg);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(90);
+            doc.text(left, M, PH - 6);
+            doc.text((T('Lk') + ' ') + pg + ' / ' + pages, PW - M, PH - 6, { align: 'right' });
+        }
+        return { blob: doc.output('blob'), pages: pages };
+    }
+
+    function patternPage(doc, p, pi, g, job, res, maxStack, company, P, PW, PH) {
+        doc.addPage();
+        var L = p.stock.l, Wd = p.stock.w, t = P.trim, k = P.kerf;
+        var cuts = orderedCuts(p);
+
+        // pealkiri
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(0);
+        doc.text(matTitle(g) + (' ' + T('– muster') + ' ') + patLetter(pi), M, M + 5);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+        var runs = Math.ceil(p.rep / Math.max(1, maxStack));
+        var sub = L + ' × ' + Wd + (g.thickness ? ' × ' + g.thickness : '') + ' mm, ' + p.rep + (' ' + T('plaati, kasutus') + ' ') + fmt(p.util * 100, 1) + ' %';
+        if (maxStack > 1 && p.rep > 1) { sub += (' ' + T('(virnas kuni') + ' ') + Math.min(p.rep, maxStack) + ' kihti, ' + runs + (' ' + T('lõikekäiku)')); }
+        doc.text(sub, M, M + 10.5);
+        if (p.back) { doc.setFont('helvetica', 'bold'); doc.text(p.back, M, M + 15); doc.setFont('helvetica', 'normal'); }
+        doc.setFontSize(8); doc.setTextColor(90);
+        doc.text(company, PW - M, M + 5, { align: 'right' });
+        doc.setTextColor(0);
+
+        // joonise ja nimekirja ruum
+        var top = M + HEAD_H - 4, bottom = PH - FOOT_H;
+        var perCol = function (h) { return Math.max(1, Math.floor(h / LINE_H)); };
+        var pre = cuts.map(function (c, i) { var fin = p.finText && p.finText[i] ? p.finText[i] : ''; return (i + 1) + '.  ' + (c.dir === 'V' ? 'x' : 'y') + '=' + fmt(c.pos - k, 1) + '  (' + fmt(c.len, 0) + ')' + (fin ? '  > ' + fin : ''); });
+        var totalLines = listLayout(doc, pre, PW).reduce(function (a, e) { return a + e.lines.length; }, 0);
+        var listRowsNeeded = Math.ceil(totalLines / COLS) + 1;
+        var listH = Math.min(listRowsNeeded, 12) * LINE_H + 9;
+        var drawMaxH = bottom - top - listH - 3;
+        var drawMaxW = PW - 2 * M;
+        var s = Math.min(drawMaxW / L, drawMaxH / Wd);
+        var ox = M, oy = top;
+
+        doc.setLineWidth(0.4); doc.setDrawColor(40); doc.setFillColor(243, 244, 246);
+        doc.rect(ox, oy, L * s, Wd * s, 'FD');
+        // servade äralõige ala
+        if (t > 0) {
+            doc.setLineWidth(0.15); doc.setDrawColor(150);
+            doc.rect(ox + t * s, oy + t * s, (L - 2 * t) * s, (Wd - 2 * t) * s, 'S');
+        }
+        // tükid
+        p.placed.forEach(function (pl, pidx) {
+            var c = hsl((pl.i * 47) % 360, 60, 82);
+            if (pl.loops && pl.loops.length && doc.lines) { doc.setFillColor(184, 184, 184); } else { doc.setFillColor(c[0], c[1], c[2]); }
+            doc.setDrawColor(70); doc.setLineWidth(0.15);
+            var x = ox + (t + pl.x) * s, y = oy + (t + pl.y) * s, w = pl.w * s, h = pl.h * s;
+            doc.rect(x, y, w, h, 'FD');
+            if (pl.loops && pl.loops.length && doc.lines) {
+                pl.loops.forEach(function (lp) {
+                    var rel = [];
+                    for (var li = 1; li < lp.pts.length; li++) { rel.push([(lp.pts[li][0] - lp.pts[li - 1][0]) * s, (lp.pts[li][1] - lp.pts[li - 1][1]) * s]); }
+                    if (lp.hole) { doc.setFillColor(184, 184, 184); } else { doc.setFillColor(c[0], c[1], c[2]); }
+                    doc.lines(rel, x + lp.pts[0][0] * s, y + lp.pts[0][1] * s, [1, 1], 'F', true);
+                });
+            }
+            if (pl.shape && pl.shape.length && doc.line) {
+                doc.setDrawColor(176, 0, 32); doc.setLineWidth(0.25);
+                pl.shape.forEach(function (ln) {
+                    for (var si = 1; si < ln.length; si++) { doc.line(x + ln[si - 1][0] * s, y + ln[si - 1][1] * s, x + ln[si][0] * s, y + ln[si][1] * s); }
+                });
+                doc.setDrawColor(70); doc.setLineWidth(0.15);
+            }
+            var txt = fmt(pl.w, 1) + '×' + fmt(pl.h, 1);
+            var tall = h > w * 1.6, run = tall ? h : w, thick = tall ? w : h;
+            var fs = 9;
+            doc.setFont('helvetica', 'normal');
+            while (fs >= 3.5) {
+                doc.setFontSize(fs);
+                if (doc.getTextWidth(txt) <= run - 1 && fs * PT * 1.1 <= thick - 0.4) { break; }
+                fs -= 0.5;
+            }
+            if (fs >= 3.5) {
+                doc.setTextColor(20);
+                var tw = doc.getTextWidth(txt), cx = x + w / 2, cy = y + h / 2, fm = fs * PT;
+                // toote rida joonisele ainult siis, kui see mahub TÄIELIKULT (ei lühendata); muidu on info lõikejärjekorra nimekirjas
+                var info = p.pfull && p.pfull[pidx] ? p.pfull[pidx] : '', two = false, iw = 0, fs2 = 0;
+                if (info && thick >= fm * 1.51 + 0.4) {
+                    for (fs2 = fs * 0.8; fs2 >= 3.2; fs2 -= 0.3) {
+                        doc.setFontSize(fs2);
+                        if (doc.getTextWidth(info) <= run - 1) { two = true; iw = doc.getTextWidth(info); break; }
+                    }
+                    doc.setFontSize(fs);
+                }
+                var d1 = two ? -0.055 * fm : 0.35 * fm;
+                if (tall) { doc.text(txt, cx + d1, cy + tw / 2, { angle: 90 }); }
+                else { doc.text(txt, cx, cy + d1, { align: 'center' }); }
+                if (two) {
+                    doc.setFontSize(fs2); doc.setTextColor(50);
+                    if (tall) { doc.text(info, cx + 0.755 * fm, cy + iw / 2, { angle: 90 }); }
+                    else { doc.text(info, cx, cy + 0.755 * fm, { align: 'center' }); }
+                    doc.setTextColor(20);
+                }
+            }
+        });
+        // lõikejooned ja numbrid
+        doc.setDrawColor(210, 40, 40); doc.setLineWidth(0.25);
+        if (typeof doc.setLineDashPattern === 'function') { doc.setLineDashPattern([1.6, 1.2], 0); }
+        var showNums = cuts.length <= 80;
+        cuts.forEach(function (c, i) {
+            var x1, y1, x2, y2;
+            if (c.dir === 'V') { x1 = x2 = ox + (t + c.pos - k / 2) * s; y1 = oy + (t + c.y0) * s; y2 = oy + (t + c.y1) * s; }
+            else { y1 = y2 = oy + (t + c.pos - k / 2) * s; x1 = ox + (t + c.x0) * s; x2 = ox + (t + c.x1) * s; }
+            doc.line(x1, y1, x2, y2);
+        });
+        if (typeof doc.setLineDashPattern === 'function') { doc.setLineDashPattern([], 0); }
+        if (showNums) {
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(6); doc.setTextColor(180, 0, 0);
+            cuts.forEach(function (c, i) {
+                var nx = c.dir === 'V' ? ox + (t + c.pos - k / 2) * s + 0.6 : ox + (t + c.x0) * s + 0.8;
+                var ny = c.dir === 'V' ? oy + (t + c.y0) * s + 2.3 : oy + (t + c.pos - k / 2) * s - 0.5;
+                doc.text(String(i + 1), nx, ny);
+            });
+            doc.setTextColor(0);
+        }
+
+        // lõikejärjekorra nimekiri
+        var entries = [];
+        entries.push((T('Esmalt servade äralõige') + ' ') + fmt(t) + (' ' + T('mm igalt küljelt (4 lõiget).')));
+        var lines = cuts.map(function (c, i) {
+            var fin = p.finText && p.finText[i] ? p.finText[i] : '';
+            return { t: (i + 1) + '.  ' + (c.dir === 'V' ? 'x' : 'y') + '=' + fmt(c.pos - k, 1) + '  (' + fmt(c.len, 0) + ')' + (fin ? '  > ' + fin : ''), done: !!fin };
+        });
+        var y0 = oy + Wd * s + 5;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(0);
+        doc.text((T('Lõikejärjekord –') + ' ') + cuts.length + (' ' + T('lõiget')), M, y0);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(90);
+        doc.text(entries[0] + (' ' + T('x = kaugus vasakust servast, y = ülemisest servast, mõõdetud pärast äralõiget (mm); sulgudes lõike pikkus; roheline rida = detail valmis.')), M + 42, y0);
+        doc.setTextColor(0);
+        var remaining = drawList(doc, lines, y0 + 3.5, bottom, PW);
+        while (remaining.length) {
+            doc.addPage();
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+            doc.text(disp(g.name) + (' ' + T('– muster') + ' ') + patLetter(pi) + (' ' + T('– lõikejärjekord (järg)')), M, M + 5);
+            remaining = drawList(doc, remaining, M + 10, bottom, PW);
+        }
+    }
+
+    /** Murrab teksti etteantud laiusele sõnade kohalt (liiga pikk sõna lõigatakse märkidest); midagi ei jäeta ära. */
+    function wrapText(doc, text, maxW) {
+        var out = [], line = '';
+        String(text).split(' ').forEach(function (w) {
+            var cand = line ? line + ' ' + w : w;
+            if (doc.getTextWidth(cand) <= maxW) { line = cand; return; }
+            if (line) { out.push(line); line = ''; }
+            while (doc.getTextWidth(w) > maxW && w.length > 1) {
+                var n = w.length - 1;
+                while (n > 1 && doc.getTextWidth(w.slice(0, n)) > maxW) { n--; }
+                out.push(w.slice(0, n)); w = w.slice(n);
+            }
+            line = w;
+        });
+        if (line) { out.push(line); }
+        return out.length ? out : [''];
+    }
+    function listLayout(doc, entries, PW) {
+        var colW = (PW - 2 * M) / COLS;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
+        return entries.map(function (e) { var t = typeof e === 'string' ? e : e.t; return { lines: wrapText(doc, t, colW - 2.4), done: typeof e !== 'string' && !!e.done, src: e }; });
+    }
+    /** Joonistab nimekirja 4 veergu (veerg kaupa, read murtakse mitmele reale); tagastab, mis ei mahtunud. */
+    function drawList(doc, entries, yStart, yMax, PW) {
+        var colW = (PW - 2 * M) / COLS;
+        var lay = listLayout(doc, entries, PW);
+        var col = 0, y = yStart, i = 0;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
+        for (; i < lay.length; i++) {
+            var e = lay[i], h = e.lines.length * LINE_H;
+            if (y + h > yMax && y > yStart) { col++; y = yStart; }
+            if (col >= COLS) { break; }
+            var x = M + col * colW;
+            if (e.done) { doc.setFillColor(226, 243, 230); doc.rect(x - 0.8, y, colW - 1.4, h - 0.2, 'F'); }
+            doc.setTextColor(0);
+            e.lines.forEach(function (ln, li) { doc.text(ln, x, y + li * LINE_H + 2.2); });
+            y += h;
+        }
+        return lay.slice(i).map(function (e) { return e.src; });
+    }
+
+    /**
+     * Variantide võrdlus (üks leht või rohkem): buildCompare(model, env) -> { blob, pages }
+     * model = { company, now, profile, variants:['A','B'], notes:['A: 2501_140 ×2, ...'], rows:[{group:'Hind'} | {label, cells:[{t, d, best}]}] }
+     */
+    function buildCompare(model, env) {
+        T = (env && env.t) || function (s) { return s; };
+        var jsPDF = env.jspdf.jsPDF;
+        var doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        var PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight();
+        doc.setProperties({ title: T('Lõikeplaanide võrdlus'), subject: T('Variantide võrdlus'), creator: T('BOM materjalid') });
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(0);
+        doc.text(T('Lõikeplaanide võrdlus'), M, M + 7);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+        doc.text([disp(model.company || ''), model.now ? model.now.toLocaleDateString('et-EE') + ' ' + model.now.toLocaleTimeString('et-EE') : '', (T('Seade:') + ' ') + disp(model.profile || '')].filter(Boolean).join(' · '), M, M + 13);
+        var y = M + 18;
+        (model.notes || []).forEach(function (t) {
+            wrapText(doc, t, PW - 2 * M).forEach(function (ln) { doc.text(ln, M, y); y += 4; });
+        });
+        var head = [['']].concat([model.variants.map(function (v) { return (T('Variant') + ' ') + v; })]);
+        head = [[''].concat(model.variants.map(function (v) { return (T('Variant') + ' ') + v; }))];
+        var body = model.rows.map(function (r) {
+            if (r.group) { return [{ content: disp(r.group), colSpan: model.variants.length + 1, styles: { fillColor: [233, 236, 239], fontStyle: 'bold' } }]; }
+            return [disp(r.label)].concat(r.cells.map(function (c) { return { content: disp(c.t) + (c.d ? '\n' + c.d : ''), _best: !!c.best }; }));
+        });
+        doc.autoTable({
+            head: head, body: body, startY: y + 2,
+            styles: { fontSize: 9, cellPadding: 1.8 }, headStyles: { fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+            columnStyles: { 0: { cellWidth: 70 } }, margin: { left: M, right: M, bottom: FOOT_H },
+            didParseCell: function (d) { if (d.section === 'body' && d.cell && d.cell.raw && d.cell.raw._best) { d.cell.styles.fillColor = [226, 243, 230]; } }
+        });
+        doc.setFontSize(8); doc.setTextColor(90);
+        var n = doc.getNumberOfPages ? doc.getNumberOfPages() : 1;
+        for (var p = 1; p <= n; p++) { if (doc.setPage) { doc.setPage(p); } doc.text((T('Roheline = parim väärtus selles reas. Vahe on võrreldes variandiga A. BOM materjalid ·') + ' ') + p + '/' + n, M, PH - 5); }
+        return { blob: doc.output('blob'), pages: n };
+    }
+
+    root.BMVOptPdf = { build: build, buildCompare: buildCompare, orderedCuts: orderedCuts };
+    if (typeof module !== 'undefined' && module.exports) { module.exports = root.BMVOptPdf; }
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
 <script>
 (function(){
   "use strict";
@@ -633,6 +1527,15 @@
     if(n.indexOf('hdf') !== -1) return 'm2';
     if(n.indexOf('vineer') !== -1 || n.indexOf('spoon') !== -1 || n.indexOf('plywood') !== -1) return 'm3';
     return null;
+  }
+
+  // TXT võib olla UTF-8 või Windows-1252 (nt Exceli/CAD-i eksport): proovi UTF-8, vajadusel vana kodeering
+  function decodeBuffer(buf){
+    try{ return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch(e){
+      try{ return new TextDecoder('windows-1252').decode(buf); }
+      catch(e2){ return new TextDecoder('utf-8').decode(buf); }
+    }
   }
 
   function parseNumber(str){
@@ -779,6 +1682,7 @@
         renderDetails();
         renderSummary();
         renderTitleFields();
+        sawDataChanged();
       });
       activeLabel.appendChild(activeBox);
       header.appendChild(activeLabel);
@@ -818,6 +1722,7 @@
         renderDetails();
         renderSummary();
         renderTitleFields();
+        sawDataChanged();
       });
       fqty.appendChild(label);
       fqty.appendChild(qtyInput);
@@ -1112,6 +2017,7 @@
     document.getElementById('pricesSection').style.display = has ? 'block' : 'none';
     document.getElementById('detailsSection').style.display = has ? 'block' : 'none';
     document.getElementById('summarySection').style.display = has ? 'block' : 'none';
+    document.getElementById('sawSection').style.display = has ? 'block' : 'none';
     document.getElementById('emptyState').style.display = has ? 'none' : 'block';
   }
 
@@ -1122,6 +2028,7 @@
     renderSummary();
     renderTitleFields();
     toggleSections();
+    sawDataChanged();
   }
 
   function escapeHtml(s){
@@ -1139,7 +2046,7 @@
       var reader = new FileReader();
       var id = 'f' + (++fileIdCounter);
       reader.onload = function(e){
-        var rows = parseTxt(e.target.result, id);
+        var rows = parseTxt(decodeBuffer(e.target.result), id);
         state.files.push({ id: id, name: file.name, rowCount: rows.length, multiplier: 1, active: true, origin: 'upload' });
         state.rows = state.rows.concat(rows);
         pending--;
@@ -1155,7 +2062,7 @@
           renderAll();
         }
       };
-      reader.readAsText(file, 'UTF-8');
+      reader.readAsArrayBuffer(file);
     });
   }
 
@@ -1188,8 +2095,8 @@
 
       var tasks = names.map(function(name){
         return fetch('txt/' + encodeURIComponent(name), { cache: 'no-store' })
-          .then(function(fRes){ return fRes.ok ? fRes.text() : null; })
-          .then(function(text){ return { name: name, text: text }; })
+          .then(function(fRes){ return fRes.ok ? fRes.arrayBuffer() : null; })
+          .then(function(buf){ return { name: name, text: buf ? decodeBuffer(buf) : null }; })
           .catch(function(){ return { name: name, text: null }; });
       });
 
@@ -1233,9 +2140,669 @@
     }catch(e){ el.textContent = 'pole saadaval'; }
   }
 
+  // ================= SAAGIMISE OPTIMEERIMINE (sektsioon 05) =================
+  // Mootor (BMVOpt) ja PDF-koostaja (BMVOptPdf) on lehel eraldi <script> plokkides.
+  var SAW_KEY = 'loikeleht_saag_v2';
+  var SAW_JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  var SAW_AUTOTABLE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js';
+
+  // Tavalised tootmismõõdud (pikkus × laius, mm)
+  var SAW_CATALOG = {
+    vineer: [[1525, 1525], [2500, 1250], [3000, 1500]],
+    hdf:    [[2800, 2070], [2440, 1220], [2620, 2070]],
+    mdf:    [[3660, 2100], [2800, 2070], [2620, 2070]]
+  };
+  var SAW_DEFAULT_ON = { vineer: ['1525x1525', '2500x1250'], hdf: ['2620x2070'], mdf: ['2620x2070'] };
+
+  var saw = {
+    s: { kerf: 5, trim: 5, rotate: true, labels: true, shortOn: true, shortStock: 1525, shortPart: 1516, maxThick: 80 },
+    stock: {},          // materjal -> [{on, l, w, qty, cat}]
+    last: null,         // viimane arvutus {jobs, results, groups, P}
+    stale: false,
+    busy: false,
+    worker: null,
+    workerUrl: null,
+    resets: []
+  };
+
+  // ---------- abifunktsioonid ----------
+  function sawNum(v, d){ var p = Math.pow(10, d === undefined ? 1 : d); return String(Math.round(v * p) / p).replace('.', ','); }
+  function sawEl(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+  function sawHue(i){ return (i * 47) % 360; }
+  function sawLetter(i){ return String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ''); }
+  function sawFamily(name){
+    var n = String(name).toLowerCase();
+    if(n.indexOf('vineer') >= 0) return 'vineer';
+    if(n.indexOf('hdf') >= 0) return 'hdf';
+    if(n.indexOf('mdf') >= 0) return 'mdf';
+    return '';
+  }
+  function sawIsSawName(nimi){ return /^[VHK]\d+-/i.test(String(nimi || '').trim()); }
+  function sawProductOf(sourceId){
+    var f = state.files.filter(function(x){ return x.id === sourceId; })[0];
+    return f ? f.name.replace(/\.txt$/i, '') : '';
+  }
+  function sawOrderedCuts(p){
+    return (p.cuts || []).map(function(c, i){ var o = {}; Object.keys(c).forEach(function(k){ o[k] = c[k]; }); o._i = i; return o; })
+      .sort(function(a, b){ return a.depth - b.depth || a._i - b._i; });
+  }
+  function sawItemLabel(it){ return String(it.product || '').replace(/_/g, ' ') + (it.name ? ' · ' + it.name : ''); }
+  function sawItemsText(items){
+    var m = {}, ord = [];
+    items.forEach(function(it){ var k = sawItemLabel(it); if(!m[k]){ m[k] = 0; ord.push(k); } m[k]++; });
+    return ord.map(function(k){ return k + (m[k] > 1 ? ' ×' + m[k] : ''); }).join('; ');
+  }
+  function sawItemsShort(items){
+    var m = {}, ord = [];
+    items.forEach(function(it){ var k = sawItemLabel(it); if(!m[k]){ m[k] = 0; ord.push(k); } m[k]++; });
+    return ord.length ? ord[0] + (ord.length > 1 ? ' +' + (ord.length - 1) : '') : '';
+  }
+
+  // ---------- salvestus (seaded ja plaadid jäävad brauserisse) ----------
+  function sawLoad(){
+    try{
+      var raw = localStorage.getItem(SAW_KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d.s) Object.keys(saw.s).forEach(function(k){ if(d.s[k] !== undefined) saw.s[k] = d.s[k]; });
+      if(d.stock) saw.stock = d.stock;
+    }catch(e){ /* ignore */ }
+  }
+  function sawSave(){
+    try{ localStorage.setItem(SAW_KEY, JSON.stringify({ s: saw.s, stock: saw.stock })); }catch(e){ /* ignore */ }
+  }
+
+  // ---------- sisend: aktiivsete failide saedetailid ----------
+  function sawSource(){
+    var out = { groups: [], nSaw: 0, nPieces: 0, nCnc: 0, nOther: 0 };
+    var map = {}, order = [];
+    state.rows.forEach(function(row){
+      if(!isFileActive(row.sourceId)) return;
+      var nm = String(row.nimi || '').trim();
+      if(/^C-/i.test(nm)){ out.nCnc++; return; }
+      if(!sawIsSawName(nm)){ out.nOther++; return; }
+      var q = Math.round(effectiveKogus(row));
+      var l = Math.round(row.pikkus * 10) / 10, w = Math.round(row.laius * 10) / 10;
+      if(!(l > 0) || !(w > 0) || !(q > 0)) return;
+      if(saw.s.rotate && w > l){ var tmp = l; l = w; w = tmp; }
+      var mat = String(row.pohimaterjal || '').trim() || '(materjal puudub)';
+      var g = map[mat];
+      if(!g){
+        g = map[mat] = { name: mat, thickness: parseFloat(row.paksus) || 0, parts: {}, plist: [], zparts: [], details: 0, taken: 0 };
+        order.push(mat);
+      }
+      var key = l + 'x' + w;
+      var p = g.parts[key];
+      if(!p){ p = g.parts[key] = { l: l, w: w, qty: 0, taken: 0, items: [] }; g.plist.push(p); }
+      p.qty += q; g.details += q;
+      p.items.push({ product: sawProductOf(row.sourceId), name: nm, nm: nm, dl: { l: row.pikkus, w: row.laius, t: row.paksus }, qty: q });
+      out.nSaw++; out.nPieces += q;
+    });
+    out.groups = order.map(function(n){ return map[n]; });
+    return out;
+  }
+
+  // ---------- plaadid ----------
+  function sawStockRows(material){
+    var arr = saw.stock[material];
+    if(!arr){
+      var fam = sawFamily(material), fm = SAW_CATALOG[fam] || [], defOn = SAW_DEFAULT_ON[fam] || [];
+      arr = saw.stock[material] = fm.map(function(f){ return { on: defOn.indexOf(f[0] + 'x' + f[1]) >= 0, l: f[0], w: f[1], qty: '', cat: true }; });
+    }
+    return arr;
+  }
+  function sawStocksFor(g){
+    var rule = (saw.s.shortOn && g.name.toLowerCase().indexOf('vineer') >= 0) ? saw.s.shortPart : 0;
+    var lim = [], unl = [];
+    sawStockRows(g.name).forEach(function(r){
+      var l = parseFloat(r.l), w = parseFloat(r.w), q = Math.floor(parseFloat(r.qty));
+      if(!r.on || !(l > 0) || !(w > 0)) return;
+      var st = { l: l, w: w, price: 0, name: l + '×' + w };
+      if(q > 0){ st.max = q; st.manual = true; lim.push(st); }
+      else {
+        if(rule && r.cat && Math.max(l, w) <= saw.s.shortStock) st.maxPart = rule;
+        unl.push(st);
+      }
+    });
+    return lim.concat(unl);
+  }
+  function sawFitIssues(g, stocks, P){
+    var bad = [];
+    g.plist.forEach(function(p){
+      var ok = stocks.some(function(st){
+        var SW = st.l - 2 * P.trim, SH = st.w - 2 * P.trim;
+        if(st.maxPart && Math.max(p.l, p.w) > st.maxPart) return false;
+        return (p.l <= SW && p.w <= SH) || (P.rotate && p.w <= SW && p.l <= SH);
+      });
+      if(!ok) bad.push(p.l + '×' + p.w);
+    });
+    return bad;
+  }
+
+  // ---------- sisendi kuvamine ----------
+  function sawMark(){
+    sawSave();
+    if(saw.last){ saw.stale = true; }
+    sawShowStale();
+  }
+  function sawShowStale(){
+    document.getElementById('sawStale').style.display = (saw.last && saw.stale) ? 'block' : 'none';
+  }
+
+  function sawRenderInfo(src){
+    var el = document.getElementById('sawInfo');
+    el.textContent = '';
+    if(!src.groups.length){
+      var anyInactive = state.files.some(function(f){ return !f.active; });
+      el.appendChild(document.createTextNode(
+        'Aktiivsetes failides pole saedetaile (koodid V…, H…, K…).' +
+        (src.nCnc ? ' CNC detaile (C-…): ' + src.nCnc + ' rida, need lõigatakse CNC-l ja siia ei tule.' : '') +
+        (anyInactive ? ' Pane failile failide loendis linnuke, et see osaleks.' : '')));
+      return;
+    }
+    var b = sawEl('b', '', String(src.nPieces) + ' tk');
+    el.appendChild(document.createTextNode('Saedetaile: ' + src.nSaw + ' rida, kokku '));
+    el.appendChild(b);
+    el.appendChild(document.createTextNode(', materjale ' + src.groups.length + '.' +
+      (src.nCnc ? ' CNC detaile (C-…) ' + src.nCnc + ' rida ei arvestata.' : '') +
+      ' Kogused võetakse aktiivsetest failidest koos faili koguse kordajaga.'));
+  }
+
+  function sawMakeInput(row, key, cls, ph){
+    var inp = document.createElement('input');
+    inp.type = 'number'; inp.step = 'any'; inp.min = '0';
+    inp.className = 'saw-num' + (cls ? ' ' + cls : '');
+    if(ph) inp.placeholder = ph;
+    inp.value = (row[key] === '' || row[key] === undefined) ? '' : row[key];
+    inp.addEventListener('input', function(){
+      var v = parseFloat(inp.value);
+      row[key] = isNaN(v) ? '' : v;
+      sawMark();
+    });
+    return inp;
+  }
+
+  function sawRenderInputs(src){
+    var box = document.getElementById('sawInputs');
+    box.textContent = '';
+    src.groups.forEach(function(g){
+      var card = sawEl('div', 'saw-card');
+      var h = sawEl('h3', '', g.name);
+      h.appendChild(sawEl('small', '', g.details + ' tk · ' + g.plist.length + ' mõõtu' + (g.thickness ? ' · ' + g.thickness + ' mm' : '')));
+      card.appendChild(h);
+      var two = sawEl('div', 'saw-two');
+
+      // plaatide tabel (nagu "Available stock panels")
+      var left = sawEl('div');
+      left.appendChild(sawEl('h4', '', 'Saadaolevad plaadid'));
+      var wrap = sawEl('div', 'saw-scroll');
+      var tbl = sawEl('table', 'saw-tbl');
+      var thead = sawEl('thead'); var trh = sawEl('tr');
+      ['Kasuta', '#', 'Pikkus (mm)', 'Laius (mm)', 'Kogus', ''].forEach(function(t, i){ var th = sawEl('th', i === 0 || i === 1 ? 'saw-c' : '', t); trh.appendChild(th); });
+      thead.appendChild(trh); tbl.appendChild(thead);
+      var tb = sawEl('tbody');
+      var rows = sawStockRows(g.name);
+      function drawRows(){
+        tb.textContent = '';
+        rows.forEach(function(r, i){
+          var tr = sawEl('tr');
+          var tdOn = sawEl('td', 'saw-c'); var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!r.on;
+          cb.setAttribute('aria-label', 'Kasuta plaati ' + r.l + '×' + r.w);
+          cb.addEventListener('change', function(){ r.on = cb.checked; sawMark(); });
+          tdOn.appendChild(cb); tr.appendChild(tdOn);
+          tr.appendChild(sawEl('td', 'saw-c', String(i + 1)));
+          var t1 = sawEl('td'); t1.appendChild(sawMakeInput(r, 'l')); tr.appendChild(t1);
+          var t2 = sawEl('td'); t2.appendChild(sawMakeInput(r, 'w')); tr.appendChild(t2);
+          var t3 = sawEl('td'); t3.appendChild(sawMakeInput(r, 'qty', '', 'piiramatu')); tr.appendChild(t3);
+          var t4 = sawEl('td'); var x = sawEl('button', 'saw-x', '✕'); x.type = 'button'; x.title = 'Eemalda plaat';
+          x.addEventListener('click', function(){ rows.splice(i, 1); sawMark(); drawRows(); });
+          t4.appendChild(x); tr.appendChild(t4);
+          tb.appendChild(tr);
+        });
+        if(!rows.length){ var te = sawEl('tr'); var tdE = sawEl('td', '', 'Plaate pole. Lisa plaat.'); tdE.colSpan = 6; te.appendChild(tdE); tb.appendChild(te); }
+      }
+      drawRows();
+      tbl.appendChild(tb); wrap.appendChild(tbl); left.appendChild(wrap);
+      var add = sawEl('button', 'ghost saw-addrow', '+ Lisa plaat'); add.type = 'button';
+      add.addEventListener('click', function(){ rows.push({ on: true, l: '', w: '', qty: '', cat: false }); sawMark(); drawRows(); });
+      left.appendChild(add);
+      left.appendChild(sawEl('div', 'saw-hint', 'Kogus tühi = plaate on piisavalt. Kogus täidetud = nii palju plaate tohib kasutada (nt jääkplaat).'));
+      two.appendChild(left);
+
+      // detailide tabel (nagu "Required panels")
+      var right = sawEl('div');
+      right.appendChild(sawEl('h4', '', 'Nõutavad detailid'));
+      var wrap2 = sawEl('div', 'saw-scroll');
+      var t2 = sawEl('table', 'saw-tbl');
+      var th2 = sawEl('thead'); var tr2 = sawEl('tr');
+      ['#', 'Pikkus (mm)', 'Laius (mm)', 'Kogus', 'Silt'].forEach(function(t, i){ tr2.appendChild(sawEl('th', i === 0 ? 'saw-c' : (i >= 1 && i <= 3 ? 'saw-r' : ''), t)); });
+      th2.appendChild(tr2); t2.appendChild(th2);
+      var tb2 = sawEl('tbody');
+      g.plist.forEach(function(p, i){
+        var tr = sawEl('tr');
+        var c0 = sawEl('td', 'saw-c'); var chip = sawEl('span', 'saw-chip'); chip.style.background = 'hsl(' + sawHue(i) + ',45%,80%)'; c0.appendChild(chip); c0.appendChild(document.createTextNode(String(i + 1)));
+        tr.appendChild(c0);
+        tr.appendChild(sawEl('td', 'saw-r', sawNum(p.l, 1)));
+        tr.appendChild(sawEl('td', 'saw-r', sawNum(p.w, 1)));
+        tr.appendChild(sawEl('td', 'saw-r', String(p.qty)));
+        var seen = {}, ord = [];
+        p.items.forEach(function(it){ var k = sawItemLabel(it); if(!seen[k]){ seen[k] = 0; ord.push(k); } seen[k] += it.qty; });
+        tr.appendChild(sawEl('td', 'saw-left', ord.map(function(k){ return k + ' ×' + seen[k]; }).join('; ')));
+        tb2.appendChild(tr);
+      });
+      t2.appendChild(tb2); wrap2.appendChild(t2); right.appendChild(wrap2);
+      two.appendChild(right);
+
+      card.appendChild(two);
+      box.appendChild(card);
+    });
+  }
+
+  // ---------- arvutus ----------
+  function sawWorkerUrl(){
+    if(saw.workerUrl) return saw.workerUrl;
+    var eng = document.getElementById('saw-engine').textContent;
+    var glue = "self.onmessage=function(ev){var msg=ev.data||{};var jobs=msg.jobs||[];jobs.forEach(function(job,idx){var out={type:'result',key:job.key,index:idx,total:jobs.length};try{var res=self.BMVOpt.plan(job.parts,job.stocks,job.opt);if(res&&!res.error){res.patterns.forEach(function(p){p.cuts=self.BMVOpt.patCuts(p,job.parts,job.opt);delete p._cuts;});}out.result=res;}catch(err){out.result={error:'Arvutusviga: '+(err&&err.message?err.message:err)};}self.postMessage(out);});self.postMessage({type:'done'});};";
+    saw.workerUrl = URL.createObjectURL(new Blob([eng + '\n' + glue], { type: 'text/javascript' }));
+    return saw.workerUrl;
+  }
+
+  function sawRunJobs(jobs, onResult, onDone){
+    var pending = jobs.length, finished = {}, watchdog = null;
+    if(!pending){ onDone(); return; }
+    function fin(msg){
+      if(finished[msg.key]) return;
+      finished[msg.key] = true;
+      onResult(msg);
+      if(--pending <= 0){ window.clearTimeout(watchdog); onDone(); }
+    }
+    function fallback(){
+      var rest = jobs.filter(function(j){ return !finished[j.key]; }), i = 0;
+      (function next(){
+        if(i >= rest.length) return;
+        var job = rest[i++], res;
+        try{
+          res = BMVOpt.plan(job.parts, job.stocks, job.opt);
+          if(res && !res.error){ res.patterns.forEach(function(p){ p.cuts = BMVOpt.patCuts(p, job.parts, job.opt); }); }
+        }catch(err){ res = { error: 'Arvutusviga: ' + err.message }; }
+        fin({ key: job.key, result: res });
+        setTimeout(next, 0);
+      })();
+    }
+    try{
+      if(saw.worker){ saw.worker.terminate(); }
+      var w = new Worker(sawWorkerUrl()), dead = false;
+      saw.worker = w;
+      function die(){ if(dead) return; dead = true; try{ w.terminate(); }catch(e){ /* */ } saw.worker = null; fallback(); }
+      w.onmessage = function(ev){ if(ev.data && ev.data.type === 'result') fin(ev.data); };
+      w.onerror = die;
+      watchdog = window.setTimeout(die, 60000);
+      w.postMessage({ jobs: jobs });
+    }catch(e){ fallback(); }
+  }
+
+  function sawAnnotate(g, res, P){
+    var queues = g.plist.map(function(pt){ var q = []; pt.items.forEach(function(it){ for(var n = 0; n < it.qty; n++) q.push(it); }); return q; });
+    res.patterns.forEach(function(p){
+      p.pi = p.placed.map(function(pl){
+        var take = [];
+        for(var n = 0; n < p.rep; n++){ var it = queues[pl.i].shift(); if(it) take.push(it); }
+        return take;
+      });
+      var cuts = sawOrderedCuts(p), k = P.kerf;
+      p.done = {};
+      p.placed.forEach(function(pl, idx){
+        var best = -1, bd = -1;
+        cuts.forEach(function(c, ci){
+          if(pl.x >= c.x0 && pl.y >= c.y0 && pl.x + pl.w + k <= c.x1 && pl.y + pl.h + k <= c.y1 && c.depth > bd){ bd = c.depth; best = ci; }
+        });
+        if(best >= 0){ (p.done[best] = p.done[best] || []).push(idx); }
+      });
+      p.pfull = p.pi.map(sawItemsText);
+      p.finText = {};
+      Object.keys(p.done).forEach(function(ci){
+        p.finText[ci] = p.done[ci].map(function(idx){ var pl = p.placed[idx]; return pl.w + '×' + pl.h + ' ' + sawItemsText(p.pi[idx]); }).join('; ');
+      });
+      p.back = '';
+    });
+  }
+
+  function sawRun(){
+    if(saw.busy) return;
+    var src = sawSource();
+    var btn = document.getElementById('sawRunBtn'), status = document.getElementById('sawStatus');
+    if(!src.groups.length){ status.textContent = 'Pole saedetaile, mida arvutada.'; return; }
+    var P = { kerf: saw.s.kerf, trim: saw.s.trim, rotate: !!saw.s.rotate, goal: 'area' };
+    var jobs = [], results = {}, toRun = [];
+    src.groups.forEach(function(g){
+      var stocks = sawStocksFor(g);
+      var parts = g.plist.map(function(p){ return { l: p.l, w: p.w, qty: p.qty, taken: 0 }; });
+      var maxStack = saw.s.maxThick > 0 && g.thickness > 0 ? Math.max(1, Math.floor(saw.s.maxThick / g.thickness)) : 1;
+      var job = { key: g.name, parts: parts, allParts: parts, stocks: stocks, opt: { kerf: P.kerf, trim: P.trim, rotate: P.rotate, goal: P.goal, iters: 800, timeMs: 4000, seed: 7, maxStack: maxStack } };
+      jobs.push(job);
+      if(!stocks.length){ results[g.name] = { error: 'Plaate pole valitud.' }; return; }
+      var bad = sawFitIssues(g, stocks, P);
+      if(bad.length){ results[g.name] = { error: 'Ei mahu ühelegi valitud plaadile: ' + bad.join(', ') + ' mm.' }; return; }
+      toRun.push(job);
+    });
+    saw.busy = true; btn.disabled = true;
+    var done = 0;
+    status.textContent = 'Arvutan… (0/' + toRun.length + ')';
+    sawRunJobs(toRun, function(msg){
+      done++; results[msg.key] = msg.result;
+      status.textContent = 'Arvutan… (' + done + '/' + toRun.length + ')';
+    }, function(){
+      saw.busy = false; btn.disabled = false; status.textContent = '';
+      saw.last = { jobs: jobs, results: results, groups: src.groups, P: P };
+      saw.stale = false;
+      sawRenderResult();
+      sawShowStale();
+    });
+  }
+
+  // ---------- tulemused ----------
+  function sawFmtArea(mm2){ return sawNum(mm2 / 1e6, 2); }
+
+  function sawSvg(p, parts, P, g, scaleBase){
+    var L = p.stock.l, W = p.stock.w, t = P.trim, k = P.kerf;
+    var scale = scaleBase / L, NS = 'http://www.w3.org/2000/svg', M = 64;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', (-M) + ' ' + (-M) + ' ' + (L + M + 8) + ' ' + (W + M + 8));
+    svg.setAttribute('class', 'saw-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Lõikemuster ' + L + ' × ' + W + ' mm');
+    function add(parent, tag, attrs, text){
+      var n = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach(function(a){ n.setAttribute(a, attrs[a]); });
+      if(text !== undefined) n.textContent = text;
+      parent.appendChild(n); return n;
+    }
+    // plaadi mõõdud servades (nagu CutList Optimizeris)
+    var df = 14 / scale;
+    add(svg, 'text', { x: L / 2, y: -M / 2 - 4, 'font-size': df, 'text-anchor': 'middle', fill: '#6B6459' }, L + ' mm');
+    add(svg, 'text', { x: -M / 2 - 4, y: W / 2, 'font-size': df, 'text-anchor': 'middle', fill: '#6B6459', transform: 'rotate(-90 ' + (-M / 2 - 4) + ' ' + (W / 2) + ')' }, W + ' mm');
+    // plaat (jääk hall)
+    add(svg, 'rect', { x: 0, y: 0, width: L, height: W, fill: '#ECE7DA', stroke: '#22201B', 'stroke-width': 3 });
+    var cutNo = {}, cn = 0;
+    sawOrderedCuts(p).forEach(function(c, ci){ (p.done && p.done[ci] || []).forEach(function(ix){ if(!cutNo[ix]) cutNo[ix] = ++cn; }); });
+    p.placed.forEach(function(pl, pi){
+      var pg = add(svg, 'g', { 'class': 'saw-piece', 'data-pi': String(pi) });
+      var rc = add(pg, 'rect', { x: t + pl.x, y: t + pl.y, width: pl.w, height: pl.h, fill: 'hsl(' + sawHue(pl.i) + ',45%,80%)', stroke: '#444', 'stroke-width': 1.5 });
+      var items = p.pi && p.pi[pi] ? p.pi[pi] : [], full = sawItemsText(items), info = saw.s.labels ? sawItemsShort(items) : '';
+      var txt = (cutNo[pi] ? cutNo[pi] + '. ' : '') + pl.w + '×' + pl.h;
+      add(rc, 'title', {}, txt + (full ? ' – ' + full : ''));
+      var tall = pl.h > pl.w * 1.6, run = tall ? pl.h : pl.w, thick = tall ? pl.w : pl.h;
+      var fs = Math.min(thick * 0.7, run / (txt.length * 0.6), 13 / scale);
+      if(fs * scale >= 5){
+        var cx = t + pl.x + pl.w / 2, cy = t + pl.y + pl.h / 2;
+        var two = info && thick >= fs * 2.7, fs2 = fs * 0.78;
+        if(two){ var maxc = Math.floor(run / (fs2 * 0.55)); if(info.length > maxc){ info = maxc > 3 ? info.slice(0, maxc - 1) + '…' : ''; } two = !!info; }
+        var a1 = { x: cx, y: two ? cy - fs * 0.35 : cy, 'font-size': fs, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#111' };
+        if(tall) a1.transform = 'rotate(-90 ' + cx + ' ' + cy + ')';
+        add(pg, 'text', a1, txt);
+        if(two){
+          var a2 = { x: cx, y: cy + fs * 0.7, 'font-size': fs2, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#333' };
+          if(tall) a2.transform = a1.transform;
+          add(pg, 'text', a2, info);
+        }
+      }
+    });
+    var cuts = sawOrderedCuts(p);
+    cuts.forEach(function(c, i){
+      var a = c.dir === 'V'
+        ? { x1: t + c.pos - k / 2, x2: t + c.pos - k / 2, y1: t + c.y0, y2: t + c.y1 }
+        : { x1: t + c.x0, x2: t + c.x1, y1: t + c.pos - k / 2, y2: t + c.pos - k / 2 };
+      var grp = add(svg, 'g', { 'class': 'saw-cut', 'data-cut': String(i) });
+      add(grp, 'rect', { x: t + c.x0, y: t + c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, 'class': 'saw-cut-region' });
+      add(grp, 'line', { x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2, 'class': 'saw-cut-line' });
+      add(grp, 'line', { x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2, 'class': 'saw-cut-hit' });
+      if(cuts.length <= 40){ add(grp, 'text', { x: a.x1 + (c.dir === 'V' ? 4 : 6), y: a.y1 + (c.dir === 'V' ? 16 : -4), 'font-size': Math.max(14, 11 / scale), 'class': 'saw-cut-num' }, String(i + 1)); }
+    });
+    return svg;
+  }
+
+  function sawWirePattern(root, svg, cuts, p){
+    var pinned = null;
+    function rows(){ return root.querySelectorAll('.saw-cutrow'); }
+    function clear(){
+      svg.classList.remove('saw-dim');
+      var i, a = svg.querySelectorAll('.saw-cut.active'); for(i = 0; i < a.length; i++) a[i].classList.remove('active');
+      var r = rows(); for(i = 0; i < r.length; i++) r[i].classList.remove('active');
+      var h = svg.querySelectorAll('.saw-piece.saw-hi'); for(i = 0; i < h.length; i++) h[i].classList.remove('saw-hi');
+    }
+    function show(idx){
+      clear();
+      if(idx === null || idx === undefined) return;
+      var g = svg.querySelector('.saw-cut[data-cut="' + idx + '"]'); if(g) g.classList.add('active');
+      var row = root.querySelector('.saw-cutrow[data-cut="' + idx + '"]');
+      if(row){
+        row.classList.add('active');
+        var box = row.closest('.saw-cutlist');
+        if(box){
+          var top = row.offsetTop, bottom = top + row.offsetHeight;
+          if(top < box.scrollTop + 30) box.scrollTop = Math.max(0, top - 30); else if(bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight + 4;
+        }
+      }
+      svg.classList.add('saw-dim');
+      (p.done && p.done[idx] || []).forEach(function(pi){ var pc = svg.querySelector('.saw-piece[data-pi="' + pi + '"]'); if(pc) pc.classList.add('saw-hi'); });
+    }
+    function bind(el){
+      el.addEventListener('mouseenter', function(){ show(el.getAttribute('data-cut')); });
+      el.addEventListener('mouseleave', function(){ show(pinned); });
+      el.addEventListener('click', function(){ var i = el.getAttribute('data-cut'); pinned = (pinned === i) ? null : i; show(pinned); });
+    }
+    var i, cs = svg.querySelectorAll('.saw-cut'); for(i = 0; i < cs.length; i++) bind(cs[i]);
+    var rs = rows(); for(i = 0; i < rs.length; i++) bind(rs[i]);
+    var pcs = svg.querySelectorAll('.saw-piece');
+    for(i = 0; i < pcs.length; i++){
+      (function(pc){
+        pc.addEventListener('mouseenter', function(){
+          var pi = parseInt(pc.getAttribute('data-pi'), 10), found = null;
+          Object.keys(p.done || {}).forEach(function(ci){ if(found === null && p.done[ci].indexOf(pi) >= 0) found = ci; });
+          if(found !== null) show(found);
+        });
+        pc.addEventListener('mouseleave', function(){ show(pinned); });
+      })(pcs[i]);
+    }
+    saw.resets.push(function(){ pinned = null; show(null); });
+  }
+
+  function sawTile(k, v, s){
+    var d = sawEl('div', 'saw-tile');
+    d.appendChild(sawEl('div', 'k', k)); d.appendChild(sawEl('div', 'v', v));
+    if(s) d.appendChild(sawEl('div', 's', s));
+    return d;
+  }
+
+  function sawRenderResult(){
+    var box = document.getElementById('sawResult');
+    box.textContent = '';
+    saw.resets = [];
+    var S = saw.last;
+    document.getElementById('sawPdfRow').style.display = S ? 'flex' : 'none';
+    if(!S) return;
+    var totSheets = 0, totCuts = 0, totLen = 0, anyOk = false;
+    S.groups.forEach(function(g){
+      var job = S.jobs.filter(function(j){ return j.key === g.name; })[0];
+      var res = S.results[g.name];
+      var card = sawEl('div', 'saw-card');
+      card.appendChild(sawEl('h3', '', g.name + (g.thickness && g.name.indexOf(String(g.thickness)) < 0 ? ' (' + g.thickness + ' mm)' : '')));
+      if(!res || res.error){
+        card.appendChild(sawEl('div', 'saw-error', 'Seda materjali ei optimeeritud: ' + (res && res.error ? res.error : 'lahendust ei leitud')));
+        box.appendChild(card); return;
+      }
+      anyOk = true;
+      sawAnnotate(g, res, S.P);
+      var st = BMVOpt.stats(res, job.parts, job.opt);
+      var sa = 0, pa = 0;
+      res.patterns.forEach(function(p){ sa += p.stock.l * p.stock.w * p.rep; });
+      g.plist.forEach(function(p){ pa += p.l * p.w * p.qty; });
+      var waste = sa > 0 ? (1 - pa / sa) * 100 : 0;
+      totSheets += res.sheets; totCuts += st.cuts; totLen += st.cutLen;
+
+      // kokkuvõtte arvud (nagu CutList Optimizeri "Summary")
+      var tiles = sawEl('div', 'saw-tiles');
+      tiles.appendChild(sawTile('Kasutatud plaate', String(res.sheets), res.nPatterns + (res.nPatterns === 1 ? ' paigutus' : ' paigutust')));
+      tiles.appendChild(sawTile('Detailide pind', sawFmtArea(pa) + ' m²', g.details + ' tk'));
+      tiles.appendChild(sawTile('Jäägi pind', sawFmtArea(sa - pa) + ' m²', sawNum(waste, 1) + ' %'));
+      tiles.appendChild(sawTile('Kasutegur', sawNum(res.yield * 100, 1) + ' %', 'plaadi pinnast'));
+      tiles.appendChild(sawTile('Lõikeid', String(st.cuts), 'käike ' + st.runs));
+      tiles.appendChild(sawTile('Lõike pikkus', sawNum(st.cutLen / 1000, 1) + ' m', 'lõike paksus ' + sawNum(S.P.kerf, 1) + ' mm'));
+      card.appendChild(tiles);
+
+      // kasutatud plaatide tabel (nagu CutList Optimizeri "Stock" tabel)
+      var wrap = sawEl('div', 'saw-scroll');
+      var tbl = sawEl('table', 'saw-tbl saw-stocktbl');
+      var th = sawEl('thead'), trh = sawEl('tr');
+      ['Paigutus', 'Plaat (mm)', 'Kogus', 'Kasutatud pind', 'Raisatud pind', 'Lõikeid', 'Lõike pikkus', 'Detaile'].forEach(function(t, i){ trh.appendChild(sawEl('th', i >= 2 ? 'saw-r' : '', t)); });
+      th.appendChild(trh); tbl.appendChild(th);
+      var tb = sawEl('tbody');
+      var patEls = [];
+      res.patterns.forEach(function(p, i){
+        var c = p.cuts || [], len = 0; c.forEach(function(x){ len += x.len; });
+        var trimN = S.P.trim > 0 ? { n: 4, len: 2 * p.stock.l + 2 * p.stock.w } : { n: 0, len: 0 };
+        var runs = Math.ceil(p.rep / Math.max(1, job.opt.maxStack));
+        var tr = sawEl('tr');
+        tr.appendChild(sawEl('td', 'saw-left', sawLetter(i)));
+        tr.appendChild(sawEl('td', '', p.stock.l + ' × ' + p.stock.w + (p.stock.manual ? ' (oma)' : '')));
+        [String(p.rep), sawNum(p.util * 100, 1) + ' %', sawNum((1 - p.util) * 100, 1) + ' %', String((c.length + trimN.n) * runs), sawNum((len + trimN.len) * runs / 1000, 1) + ' m', String(p.placed.length * p.rep)].forEach(function(v){ tr.appendChild(sawEl('td', 'saw-r', v)); });
+        tr.addEventListener('click', function(){ var el = patEls[i]; if(el){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('hl'); setTimeout(function(){ el.classList.remove('hl'); }, 1600); } });
+        tr.addEventListener('mouseenter', function(){ if(patEls[i]) patEls[i].classList.add('hl'); });
+        tr.addEventListener('mouseleave', function(){ if(patEls[i]) patEls[i].classList.remove('hl'); });
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb); wrap.appendChild(tbl); card.appendChild(wrap);
+
+      // paigutused
+      res.patterns.forEach(function(p, i){
+        var pat = sawEl('div', 'saw-pattern');
+        patEls[i] = pat;
+        var h4 = sawEl('h4', '', 'Paigutus ' + sawLetter(i) + ' – ' + p.stock.l + ' × ' + p.stock.w + (g.thickness ? ' × ' + g.thickness + ' mm' : '') + (p.stock.manual ? ' (oma plaat)' : '') + ', ' + p.rep + (p.rep === 1 ? ' plaat' : ' plaati') + ' (kasutus ' + sawNum(p.util * 100, 1) + ' %)');
+        pat.appendChild(h4);
+        var body = sawEl('div', 'saw-patbody');
+        var svg = sawSvg(p, job.parts, S.P, g, 900);
+        var sw = sawEl('div', 'saw-svgwrap'); sw.appendChild(svg); body.appendChild(sw);
+        var cuts = sawOrderedCuts(p);
+        var col = sawEl('div', 'saw-cutlist');
+        col.appendChild(sawEl('div', 'saw-cuthead', 'Lõikejärjekord: esmalt 4 servade äralõiget' + (S.P.trim > 0 ? ' (' + sawNum(S.P.trim, 0) + ' mm)' : '') + ', siis ' + cuts.length + ' lõiget. Liigu hiirega lõike peale (joonisel või tabelis), et seda esile tõsta; klõps kinnitab. Roheline rida = peale seda lõiget on detail valmis.'));
+        var ct = sawEl('table', 'saw-tbl');
+        var cth = sawEl('thead'), ctr = sawEl('tr');
+        ['#', 'Suund', 'Kaugus', 'Lõike pikkus', 'Valmis detail'].forEach(function(t, ii){ ctr.appendChild(sawEl('th', ii >= 2 && ii <= 3 ? 'saw-r' : '', t)); });
+        cth.appendChild(ctr); ct.appendChild(cth);
+        var ctb = sawEl('tbody');
+        cuts.forEach(function(c, ci){
+          var fin = p.done && p.done[ci] ? p.done[ci] : [];
+          var tr = sawEl('tr', 'saw-cutrow' + (fin.length ? ' saw-done' : ''));
+          tr.setAttribute('data-cut', String(ci));
+          tr.appendChild(sawEl('td', '', String(ci + 1)));
+          tr.appendChild(sawEl('td', 'saw-left', c.dir === 'V' ? 'püsti (x)' : 'risti (y)'));
+          tr.appendChild(sawEl('td', 'saw-r', sawNum(c.pos - S.P.kerf, 1) + ' mm'));
+          tr.appendChild(sawEl('td', 'saw-r', sawNum(c.len, 1) + ' mm'));
+          var tdf = sawEl('td', 'saw-left');
+          fin.forEach(function(idx, ti){
+            var pl = p.placed[idx];
+            if(ti) tdf.appendChild(document.createElement('br'));
+            var chip = sawEl('span', 'saw-chip'); chip.style.background = 'hsl(' + sawHue(pl.i) + ',45%,80%)';
+            tdf.appendChild(chip);
+            tdf.appendChild(document.createTextNode(pl.w + '×' + pl.h + ' – ' + sawItemsText(p.pi && p.pi[idx] ? p.pi[idx] : [])));
+          });
+          tr.appendChild(tdf);
+          ctb.appendChild(tr);
+        });
+        ct.appendChild(ctb); col.appendChild(ct);
+        body.appendChild(col);
+        pat.appendChild(body);
+        card.appendChild(pat);
+        sawWirePattern(pat, svg, cuts, p);
+      });
+      box.appendChild(card);
+    });
+    if(anyOk){
+      var tot = sawEl('div', 'saw-total');
+      [['Plaate kokku', String(totSheets)], ['Lõikeid kokku', String(totCuts)], ['Lõike pikkus kokku', sawNum(totLen / 1000, 1) + ' m']].forEach(function(x){
+        var s = sawEl('span', '', x[0] + ' '); s.appendChild(sawEl('b', '', x[1])); tot.appendChild(s);
+      });
+      box.insertBefore(tot, box.firstChild);
+    }
+  }
+
+  // ---------- PDF lõikekaart ----------
+  var sawPdfLibs = null;
+  function sawLoadScript(url){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = url; s.onload = resolve;
+      s.onerror = function(){ reject(new Error('Ei saanud laadida: ' + url)); };
+      document.head.appendChild(s);
+    });
+  }
+  function sawEnsurePdf(){
+    if(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable) return Promise.resolve();
+    if(!sawPdfLibs){
+      sawPdfLibs = sawLoadScript(SAW_JSPDF_URL).then(function(){ return sawLoadScript(SAW_AUTOTABLE_URL); }).catch(function(e){ sawPdfLibs = null; throw e; });
+    }
+    return sawPdfLibs;
+  }
+  function sawTwo(n){ return n < 10 ? '0' + n : String(n); }
+  function sawPdfName(now){
+    var prods = {}, order = [];
+    (saw.last ? saw.last.groups : []).forEach(function(g){ g.plist.forEach(function(p){ p.items.forEach(function(it){ var k = String(it.product || '').replace(/[^A-Za-z0-9ÕÄÖÜõäöü_-]+/g, ''); if(k && !prods[k]){ prods[k] = 1; order.push(k); } }); }); });
+    var pn = order.slice(0, 3).join('+') + (order.length > 3 ? '+jne' : '');
+    return 'Loikekaart_' + (pn ? pn + '_' : '') + now.getFullYear() + sawTwo(now.getMonth() + 1) + sawTwo(now.getDate()) + '_' + sawTwo(now.getHours()) + sawTwo(now.getMinutes()) + sawTwo(now.getSeconds()) + '.pdf';
+  }
+  function sawMakePdf(){
+    if(!saw.last) return;
+    var st = document.getElementById('sawPdfStatus'), btn = document.getElementById('sawPdfBtn');
+    btn.disabled = true; st.textContent = 'Koostan PDF-i…';
+    sawEnsurePdf().then(function(){
+      var now = new Date();
+      var out = BMVOptPdf.build(saw.last, { company: 'Lõikeleht', now: now, withPrices: false, productPrices: null, variant: '' }, { jspdf: window.jspdf, t: function(s){ return s; } });
+      var url = URL.createObjectURL(out.blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = sawPdfName(now);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      st.textContent = 'PDF valmis (' + out.pages + ' lk).';
+    }).catch(function(e){
+      st.textContent = 'PDF-i ei õnnestunud teha: ' + (e && e.message ? e.message : e) + ' (kontrolli internetiühendust, teek laaditakse cdnjs.cloudflare.com-ist).';
+    }).then(function(){ btn.disabled = false; });
+  }
+
+  // ---------- lehega ühendamine ----------
+  function sawDataChanged(){
+    var src = sawSource();
+    sawRenderInfo(src);
+    sawRenderInputs(src);
+    if(!src.groups.length){ saw.last = null; saw.stale = false; sawRenderResult(); }
+    else if(saw.last){ saw.stale = true; }
+    sawShowStale();
+  }
+
+  function sawInit(){
+    sawLoad();
+    function bindNum(id, key, min){
+      var el = document.getElementById(id);
+      el.value = saw.s[key];
+      el.addEventListener('input', function(){ var v = parseFloat(el.value); saw.s[key] = (isNaN(v) || v < min) ? saw.s[key] : v; sawMark(); if(key === 'kerf' || key === 'trim'){ /* ok */ } });
+    }
+    function bindChk(id, key){
+      var el = document.getElementById(id);
+      el.checked = !!saw.s[key];
+      el.addEventListener('change', function(){ saw.s[key] = el.checked; sawMark(); if(key === 'rotate'){ sawDataChanged(); } });
+    }
+    bindNum('sawKerf', 'kerf', 0); bindNum('sawTrim', 'trim', 0); bindNum('sawMaxThick', 'maxThick', 0);
+    bindNum('sawShortStock', 'shortStock', 0); bindNum('sawShortPart', 'shortPart', 0);
+    bindChk('sawRotate', 'rotate'); bindChk('sawLabels', 'labels'); bindChk('sawShortOn', 'shortOn');
+    document.getElementById('sawLabels').addEventListener('change', function(){ if(saw.last){ sawRenderResult(); } });
+    document.getElementById('sawRunBtn').addEventListener('click', sawRun);
+    document.getElementById('sawPdfBtn').addEventListener('click', sawMakePdf);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ saw.resets.forEach(function(f){ f(); }); } });
+  }
+
   // ---------- init ----------
   function init(){
     state.materials = {};
+    sawInit();
     document.getElementById('fToday').textContent = new Date().toLocaleDateString('et-EE');
 
     var dropzone = document.getElementById('dropzone');
