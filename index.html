@@ -674,6 +674,21 @@
   .saw-stocktbl tbody tr:hover, .saw-stocktbl tbody tr.hl{ background: #FBF3EA; }
   .saw-pattern.hl{ outline: 2px solid var(--accent); outline-offset: 4px; }
   @media (max-width: 900px){ .saw-two{ display: block; } .saw-two > div{ margin-bottom: 12px; } }
+
+  /* --- käsitsi sisestus (OptiCutter / CutList Optimizer stiilis tabel) --- */
+  .man-card{ background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; }
+  .man-card h3{ font-family: var(--font-body); font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  .man-card .man-sub{ font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .man-head{ display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+  .man-head input[type=text]{ width: 240px; max-width: 100%; }
+  .man-tbl td input{ width: 100%; min-width: 0; box-sizing: border-box; padding: 4px 6px; }
+  .man-tbl td.man-n input{ width: 84px; }
+  .man-tbl td.man-m input{ width: 150px; }
+  .man-tbl td.man-s input{ width: 100%; min-width: 130px; }
+  .man-tbl tr.man-bad td{ background: #FFF6E5; }
+  .man-actions{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .man-status{ font-size: 12.5px; color: var(--muted); margin-left: 4px; }
+  .man-status.ok{ color: #2F6B3A; }
 </style>
 </head>
 <body>
@@ -684,7 +699,7 @@
     <h1>Lõikeleht</h1>
     <p class="sub">Detailide loendist materjali kulu ja maksumuse arvutus — CNC ja saematerjalide failide põhjal.</p>
     <div class="tl-fields">
-      <div class="tl-field"><div class="k">VERSIOON · 23.12.2026</div><div class="v" id="fVersion">v2.0</div></div>
+      <div class="tl-field"><div class="k">VERSIOON · 24.12.2026</div><div class="v" id="fVersion">v2.1</div></div>
       <div class="tl-field"><div class="k">KUUPÄEV</div><div class="v" id="fToday">—</div></div>
       <div class="tl-field"><div class="k">FAILE LAADITUD</div><div class="v" id="fFileCount">0</div></div>
       <div class="tl-field"><div class="k">DETAILE KOKKU</div><div class="v" id="fRowCount">0</div></div>
@@ -693,8 +708,8 @@
   </div>
 
   <section>
-    <div class="sec-head"><span class="sec-num">01</span><h2>Failide laadimine</h2></div>
-    <p class="sec-note">Lae üles üks või mitu .txt lõikelehe faili (tab-eraldajaga). Veerud: Detaili_kood, Detaili_nimetus, Kogus, Pikkus, Laius, Paksus, Põhimaterjal, Pealistusmaterjal. Kõik mõõdud millimeetrites. Igale failile saab lisada koguse (nt kui sama lõikeleht kordub mitu korda) — vaikimisi 1. Kliki failinimel, et näha faili sisu. Kui projekti <code>txt/</code> kaustas on juba faile (vt README), laetakse need siia automaatselt, kuid need EI osale hinna arvutuses enne, kui märgid need linnukesega aktiivseks.</p>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Andmete sisestamine</h2></div>
+    <p class="sec-note">Sisesta detailid kas allpool tabelisse käsitsi või lae üles üks või mitu .txt lõikelehe faili (tab-eraldajaga; veerud: Detaili_kood, Detaili_nimetus, Kogus, Pikkus, Laius, Paksus, Põhimaterjal, Pealistusmaterjal). Kõik mõõdud on millimeetrites. Igale failile saab lisada koguse kordaja (nt kui sama lõikeleht kordub mitu korda), vaikimisi 1. Kliki failinimel, et näha faili sisu. Kui projekti <code>txt/</code> kaustas on juba faile (vt README), laetakse need siia automaatselt, kuid need EI osale arvutuses enne, kui märgid need linnukesega aktiivseks.</p>
 
     <div class="dropzone" id="dropzone">
       <input type="file" id="fileInput" accept=".txt,text/plain" multiple>
@@ -705,6 +720,29 @@
     <div class="filelist" id="fileList"></div>
     <div class="btn-row" id="fileActions" style="display:none;">
       <button class="ghost" id="clearFilesBtn">Eemalda kõik detailid</button>
+    </div>
+
+    <div class="man-card" id="manualCard">
+      <h3>Või sisesta detailid käsitsi</h3>
+      <p class="man-sub">Faili pole vaja. Lisa iga detaili kohta rida: mõõdud millimeetrites, kogus ja materjal. Valmis read lähevad otse hinna arvutusse ja saagimise optimeerimisse (kõik käsitsi sisestatud detailid loetakse saedetailideks).</p>
+      <div class="man-head">
+        <label>Toote / projekti nimi <input type="text" id="manName" placeholder="nt Köögikapp"></label>
+      </div>
+      <div class="saw-scroll">
+        <table class="saw-tbl man-tbl">
+          <thead><tr>
+            <th class="saw-c">#</th><th>Pikkus (mm)</th><th>Laius (mm)</th><th>Kogus</th><th>Materjal</th><th>Paksus (mm)</th><th>Silt (valikuline)</th><th></th>
+          </tr></thead>
+          <tbody id="manBody"></tbody>
+        </table>
+      </div>
+      <datalist id="manMaterials"><option value="vineer"><option value="HDF"><option value="MDF"></datalist>
+      <div class="man-actions">
+        <button class="ghost" id="manAddBtn" type="button">+ Lisa rida</button>
+        <button class="ghost" id="manExampleBtn" type="button">Lae näidisandmed</button>
+        <button class="ghost" id="manClearBtn" type="button">Tühjenda</button>
+        <span class="man-status" id="manStatus" role="status"></span>
+      </div>
     </div>
   </section>
 
@@ -1684,10 +1722,10 @@ module.exports = { plan, packSheet, totals, stats, patCuts, maxEmpty, maxEmptyRe
       fname.title = 'Kliki, et vaadata faili sisu';
       header.appendChild(fname);
 
-      if(f.origin === 'repo'){
+      if(f.origin === 'repo' || f.origin === 'manual'){
         var tag = document.createElement('span');
         tag.className = 'material-tag';
-        tag.textContent = 'txt/ kaust';
+        tag.textContent = f.origin === 'manual' ? 'käsitsi' : 'txt/ kaust';
         header.appendChild(tag);
       }
 
@@ -2061,6 +2099,7 @@ module.exports = { plan, packSheet, totals, stats, patCuts, maxEmpty, maxEmptyRe
     var idx = -1;
     for(var i = 0; i < state.files.length; i++){ if(state.files[i].id === id){ idx = i; break; } }
     if(idx === -1) return;
+    if(id === 'manual'){ man.rows = [manBlank(), manBlank(), manBlank()]; manSave(); manDraw(); document.getElementById('manStatus').textContent = ''; }
     state.rows = state.rows.filter(function(r){ return r.sourceId !== id; });
     state.files.splice(idx, 1);
     delete state.expandedFiles[id];
@@ -2069,11 +2108,148 @@ module.exports = { plan, packSheet, totals, stats, patCuts, maxEmpty, maxEmptyRe
   }
 
   function clearAllFiles(){
+    man.rows = [manBlank(), manBlank(), manBlank()]; manSave(); manDraw(); document.getElementById('manStatus').textContent = '';
     state.files = [];
     state.rows = [];
     state.expandedFiles = {};
     rebuildMaterialsFromRows();
     renderAll();
+  }
+
+  // ---------- käsitsi sisestus (virtuaalne fail "manual") ----------
+  var MAN_KEY = 'loikeleht_kasitsi_v1';
+  var man = { name: '', rows: [] };
+  var manTimer = null;
+  var MAN_EXAMPLE = [
+    { l: 800, w: 400, qty: 4, mat: 'vineer', t: 15, label: 'Külg' },
+    { l: 764, w: 400, qty: 2, mat: 'vineer', t: 15, label: 'Põhi' },
+    { l: 764, w: 100, qty: 2, mat: 'vineer', t: 15, label: 'Riiul' },
+    { l: 790, w: 390, qty: 1, mat: 'HDF', t: 3, label: 'Tagasein' }
+  ];
+
+  function manBlank(){ return { l: '', w: '', qty: '', mat: '', t: '', label: '' }; }
+  function manNum(v){ var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function manValid(r){ return manNum(r.l) > 0 && manNum(r.w) > 0 && manNum(r.qty) > 0 && String(r.mat || '').replace(/\s+/g, '') !== ''; }
+  function manMaterialName(r){
+    var m = String(r.mat).replace(/\s+/g, ' ').trim(), t = manNum(r.t);
+    return t > 0 ? m + ' ' + (Math.round(t * 10) / 10) + 'mm' : m;
+  }
+
+  function manSave(){
+    try{ localStorage.setItem(MAN_KEY, JSON.stringify(man)); }catch(e){ /* ignore */ }
+  }
+  function manLoad(){
+    try{
+      var d = JSON.parse(localStorage.getItem(MAN_KEY) || 'null');
+      if(d && Array.isArray(d.rows)){ man.name = String(d.name || ''); man.rows = d.rows; }
+    }catch(e){ /* ignore */ }
+    if(!man.rows.length) man.rows = [manBlank(), manBlank(), manBlank()];
+  }
+
+  // viib vormi read lehe andmetesse (state.files / state.rows)
+  function manSync(){
+    manSave();
+    var valid = man.rows.filter(manValid);
+    var f = state.files.filter(function(x){ return x.id === 'manual'; })[0];
+    state.rows = state.rows.filter(function(r){ return r.sourceId !== 'manual'; });
+    var status = document.getElementById('manStatus');
+    if(!valid.length){
+      if(f){ state.files.splice(state.files.indexOf(f), 1); delete state.expandedFiles.manual; }
+      status.className = 'man-status';
+      status.textContent = man.rows.some(function(r){ return r.l !== '' || r.w !== '' || r.qty !== '' || r.mat !== ''; }) ? 'Täida igal real pikkus, laius, kogus ja materjal.' : '';
+    } else {
+      var name = (man.name || '').trim() || 'Käsitsi sisestatud';
+      if(!f){
+        f = { id: 'manual', name: name, rowCount: 0, multiplier: 1, active: true, origin: 'manual' };
+        state.files.push(f);
+      }
+      f.name = name; f.rowCount = valid.length;
+      valid.forEach(function(r, i){
+        state.rows.push({
+          kood: 'M-' + (i + 1), nimi: (String(r.label || '').trim() || 'Detail ' + (i + 1)), kogus: manNum(r.qty),
+          pikkus: manNum(r.l), laius: manNum(r.w), paksus: manNum(r.t), pohimaterjal: manMaterialName(r),
+          pealistus: '', sourceId: 'manual', manual: true
+        });
+      });
+      var incomplete = man.rows.length - valid.length - man.rows.filter(function(r){ return r.l === '' && r.w === '' && r.qty === '' && r.mat === '' && r.label === ''; }).length;
+      status.className = 'man-status ok';
+      status.textContent = valid.length + ' rida arvestatud' + (incomplete > 0 ? ' · ' + incomplete + ' poolik rida jäeti välja' : '') + '.';
+    }
+    rebuildMaterialsFromRows();
+    renderAll();
+  }
+  function manSyncSoon(){ window.clearTimeout(manTimer); manTimer = window.setTimeout(manSync, 300); }
+
+  function manInput(r, key, type, cls, ph){
+    var inp = document.createElement('input');
+    inp.type = type; inp.className = cls || '';
+    if(type === 'number'){ inp.step = 'any'; inp.min = '0'; inp.inputMode = 'decimal'; }
+    if(ph) inp.placeholder = ph;
+    if(key === 'mat') inp.setAttribute('list', 'manMaterials');
+    inp.value = r[key] === undefined ? '' : r[key];
+    inp.addEventListener('input', function(){
+      r[key] = inp.value;
+      inp.parentNode.parentNode.classList.toggle('man-bad', !manValid(r) && (r.l !== '' || r.w !== '' || r.qty !== '' || r.mat !== ''));
+      manSyncSoon();
+    });
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        var idx = man.rows.indexOf(r);
+        if(idx === man.rows.length - 1){ man.rows.push(manBlank()); manDraw(); }
+        var next = document.querySelectorAll('#manBody tr')[idx + 1];
+        if(next){ var el = next.querySelector('input'); if(el) el.focus(); }
+      }
+    });
+    return inp;
+  }
+
+  function manDraw(){
+    var tb = document.getElementById('manBody');
+    tb.textContent = '';
+    man.rows.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      var started = r.l !== '' || r.w !== '' || r.qty !== '' || r.mat !== '';
+      if(started && !manValid(r)) tr.className = 'man-bad';
+      var td = sawEl('td', 'saw-c', String(i + 1)); tr.appendChild(td);
+      [['l', 'number', 'man-n', ''], ['w', 'number', 'man-n', ''], ['qty', 'number', 'man-n', ''], ['mat', 'text', 'man-m', 'vineer'], ['t', 'number', 'man-n', ''], ['label', 'text', 'man-s', 'nt Külg']].forEach(function(c){
+        var cell = sawEl('td', c[2]);
+        cell.appendChild(manInput(r, c[0], c[1], '', c[3]));
+        tr.appendChild(cell);
+      });
+      var tx = sawEl('td'); var x = sawEl('button', 'saw-x', '✕'); x.type = 'button'; x.title = 'Eemalda rida';
+      x.addEventListener('click', function(){
+        man.rows.splice(i, 1);
+        if(!man.rows.length) man.rows.push(manBlank());
+        manDraw(); manSync();
+      });
+      tx.appendChild(x); tr.appendChild(tx);
+      tb.appendChild(tr);
+    });
+  }
+
+  function manReset(rows){
+    man.rows = rows && rows.length ? rows : [manBlank(), manBlank(), manBlank()];
+    manDraw(); manSync();
+  }
+
+  function manInit(){
+    manLoad();
+    var nameEl = document.getElementById('manName');
+    nameEl.value = man.name;
+    nameEl.addEventListener('input', function(){ man.name = nameEl.value; manSyncSoon(); });
+    document.getElementById('manAddBtn').addEventListener('click', function(){
+      man.rows.push(manBlank()); manDraw();
+      var rows = document.querySelectorAll('#manBody tr'), el = rows[rows.length - 1].querySelector('input'); if(el) el.focus();
+    });
+    document.getElementById('manExampleBtn').addEventListener('click', function(){
+      man.name = man.name || 'Näidis';
+      nameEl.value = man.name;
+      manReset(MAN_EXAMPLE.map(function(x){ return { l: x.l, w: x.w, qty: x.qty, mat: x.mat, t: x.t, label: x.label }; }));
+    });
+    document.getElementById('manClearBtn').addEventListener('click', function(){ manReset(null); });
+    manDraw();
+    if(man.rows.some(manValid)) manSync();
   }
 
   // ---------- repo-folder auto-load ----------
@@ -2190,8 +2366,10 @@ module.exports = { plan, packSheet, totals, stats, patCuts, maxEmpty, maxEmptyRe
     state.rows.forEach(function(row){
       if(!isFileActive(row.sourceId)) return;
       var nm = String(row.nimi || '').trim();
-      if(/^C-/i.test(nm)){ out.nCnc++; return; }
-      if(!sawIsSawName(nm)){ out.nOther++; return; }
+      if(!row.manual){
+        if(/^C-/i.test(nm)){ out.nCnc++; return; }
+        if(!sawIsSawName(nm)){ out.nOther++; return; }
+      }
       var q = Math.round(effectiveKogus(row));
       var l = Math.round(row.pikkus * 10) / 10, w = Math.round(row.laius * 10) / 10;
       if(!(l > 0) || !(w > 0) || !(q > 0)) return;
@@ -2813,6 +2991,7 @@ module.exports = { plan, packSheet, totals, stats, patCuts, maxEmpty, maxEmptyRe
     });
 
     toggleSections();
+    manInit();
     loadRepoFiles();
   }
 
